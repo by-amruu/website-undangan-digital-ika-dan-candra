@@ -24,6 +24,10 @@ create table if not exists public.wishes (
   )
 );
 
+-- Pastikan kolom is_approved tersedia jika tabel public.wishes sudah ada sebelumnya
+alter table public.wishes
+  add column if not exists is_approved boolean not null default false;
+
 -- Index untuk query pagination ucapan yang sudah disetujui dan moderasi admin
 create index if not exists idx_wishes_approved_created_at
   on public.wishes (is_approved, created_at desc);
