@@ -32,7 +32,14 @@ alter table public.wishes
 create index if not exists idx_wishes_approved_created_at
   on public.wishes (is_approved, created_at desc);
 
--- 2. Aktifkan Row Level Security (RLS)
+-- 2. Hak akses eksplisit (GRANT) untuk role anon & authenticated
+-- RLS di bawah tetap membatasi baris dan kolom yang boleh diakses/diubah
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.wishes to anon;
+grant select, insert, update, delete on public.wishes to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
+-- 3. Aktifkan Row Level Security (RLS)
 alter table public.wishes enable row level security;
 
 -- Bersihkan policy lama jika script dijalankan ulang

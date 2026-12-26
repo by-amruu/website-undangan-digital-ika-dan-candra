@@ -12,18 +12,21 @@ export interface WishRow {
 }
 
 const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || ''
-const supabaseAnonKey =
-  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || ''
+const supabasePublicKey =
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
+  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ||
+  ''
 
 export const isSupabaseConfigured: boolean = Boolean(
   supabaseUrl &&
-    supabaseAnonKey &&
+    supabasePublicKey &&
     !supabaseUrl.includes('your-project-id') &&
-    !supabaseAnonKey.includes('your-anon-public-key'),
+    !supabasePublicKey.includes('your-anon-public-key') &&
+    !supabasePublicKey.includes('your-publishable-key'),
 )
 
 export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey, {
+  ? createClient(supabaseUrl, supabasePublicKey, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
