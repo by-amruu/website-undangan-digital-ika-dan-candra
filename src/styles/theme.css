@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Palet Adat Jawa Elegan: Merah, Burgundy, Pink Salem, Champagne */
+  --jawa-burgundy-950: #330a15;
+  --jawa-burgundy-900: #4a1020;
+  --jawa-burgundy-800: #5f182c;
+  --jawa-crimson-700: #8e1b2b;
+  --jawa-crimson-600: #a82436;
+  --jawa-salem-300: #e8a69e;
+  --jawa-salem-200: #f3cfc9;
+  --jawa-salem-100: #fbe9e6;
+  --jawa-champagne-50: #fcf8f2;
+  --jawa-champagne-100: #f7efe2;
+  --jawa-champagne-200: #ede0cc;
+  --jawa-champagne-300: #dec7a6;
+  --jawa-gold-500: #b98f54;
+  --jawa-gold-400: #cfa970;
+
+  /* Teks dengan kontras tinggi */
+  --jawa-ink: #2b1016;
+  --jawa-ink-muted: #61353f;
+  --jawa-on-dark: #fcf8f2;
+  --jawa-on-dark-muted: #f3cfc9;
+
+  /* Tipografi */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'Amiri', 'Times New Roman', serif;
+}
+
+.jawa-invitation {
+  font-family: var(--font-body);
+  color: var(--jawa-ink);
+  background-color: var(--jawa-champagne-50);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.jawa-font-display {
+  font-family: var(--font-display);
+}
+
+.jawa-font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Pola batik kawung halus sebagai tekstur latar */
+.jawa-batik-bg {
+  background-color: var(--jawa-champagne-50);
+  background-image:
+    radial-gradient(circle at 24px 24px, rgba(142, 27, 43, 0.045) 2px, transparent 2.5px),
+    radial-gradient(circle at 0 0, rgba(185, 143, 84, 0.06) 2px, transparent 2.5px);
+  background-size: 48px 48px;
+}
+
+.jawa-batik-dark {
+  background-color: var(--jawa-burgundy-900);
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(232, 166, 158, 0.08) 1.5px, transparent 2px),
+    radial-gradient(circle at 0 0, rgba(207, 169, 112, 0.08) 1.5px, transparent 2px);
+  background-size: 40px 40px;
+}
+
+/* Kartu adat Jawa */
+.jawa-card {
+  background: linear-gradient(180deg, rgba(252, 248, 242, 0.96) 0%, rgba(247, 239, 226, 0.96) 100%);
+  border: 1px solid rgba(185, 143, 84, 0.38);
+  box-shadow:
+    0 12px 32px -12px rgba(74, 16, 32, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.jawa-card-dark {
+  background: linear-gradient(180deg, rgba(74, 16, 32, 0.94) 0%, rgba(51, 10, 21, 0.96) 100%);
+  border: 1px solid rgba(207, 169, 112, 0.35);
+  box-shadow: 0 18px 40px -16px rgba(24, 4, 10, 0.55);
+}
+
+/* Tombol utama & sekunder */
+.jawa-btn-primary {
+  background: linear-gradient(135deg, var(--jawa-crimson-700) 0%, var(--jawa-burgundy-900) 100%);
+  color: var(--jawa-on-dark);
+  border: 1px solid rgba(207, 169, 112, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.jawa-btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 20px -6px rgba(142, 27, 43, 0.45);
+  transform: translateY(-1px);
+}
+
+.jawa-btn-primary:active {
+  transform: translateY(0);
+}
+
+.jawa-btn-secondary {
+  background-color: var(--jawa-champagne-100);
+  color: var(--jawa-burgundy-900);
+  border: 1px solid rgba(142, 27, 43, 0.32);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.jawa-btn-secondary:hover {
+  background-color: var(--jawa-salem-100);
+  border-color: var(--jawa-crimson-700);
+  transform: translateY(-1px);
+}
+
+/* Transisi pembukaan Cover */
+.cover-slide-leave-active {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+}
+
+.cover-slide-leave-to {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+/* Animasi halus untuk ornamen & piringan audio */
+@keyframes jawa-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes jawa-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jawa-animate-float {
+  animation: jawa-float 6s ease-in-out infinite;
+}
+
+.jawa-animate-spin {
+  animation: jawa-spin-slow 10s linear infinite;
+}
+
+/* Hormati preferensi aksesibilitas pengguna */
+@media (prefers-reduced-motion: reduce) {
+  .jawa-animate-float,
+  .jawa-animate-spin {
+    animation: none !important;
+  }
+
+  .cover-slide-leave-active {
+    transition: opacity 0.2s ease !important;
+  }
+
+  .cover-slide-leave-to {
+    transform: none !important;
+  }
+
+  .jawa-btn-primary,
+  .jawa-btn-secondary {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .jawa-parallax-item {
+    transform: none !important;
+    transition: none !important;
+  }
+}

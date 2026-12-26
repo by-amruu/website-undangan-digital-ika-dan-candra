@@ -1,0 +1,46 @@
+<script setup lang="ts">
+import { Disc3, Pause, Play, Volume2, VolumeX } from 'lucide-vue-next'
+
+defineProps<{
+  isPlaying: boolean
+  isMuted: boolean
+  hasError: boolean
+  musicTitle: string
+}>()
+
+defineEmits<{
+  togglePlay: []
+  toggleMute: []
+}>()
+</script>
+
+<template>
+  <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
+    <button
+      type="button"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-[#CFA970]/60 bg-[#4A1020]/95 text-[#FCF8F2] shadow-lg backdrop-blur-sm transition hover:bg-[#8E1B2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFA970] cursor-pointer"
+      :aria-label="isMuted ? 'Bunyikan musik' : 'Bisukan musik'"
+      :title="isMuted ? 'Bunyikan musik' : 'Bisukan musik'"
+      @click="$emit('toggleMute')"
+    >
+      <VolumeX v-if="isMuted" class="h-4 w-4 text-[#F3CFC9]" />
+      <Volume2 v-else class="h-4 w-4 text-[#FCF8F2]" />
+    </button>
+
+    <button
+      type="button"
+      class="flex items-center gap-2 rounded-full border border-[#CFA970]/70 bg-[#4A1020]/95 px-3.5 py-2.5 text-xs font-medium text-[#FCF8F2] shadow-lg backdrop-blur-sm transition hover:bg-[#8E1B2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFA970] cursor-pointer"
+      :aria-label="isPlaying ? 'Jeda musik latar' : 'Putar musik latar'"
+      :title="hasError ? 'File audio belum tersedia' : musicTitle"
+      @click="$emit('togglePlay')"
+    >
+      <Disc3
+        class="h-4 w-4 text-[#E8A69E]"
+        :class="{ 'jawa-animate-spin': isPlaying && !isMuted }"
+      />
+      <Pause v-if="isPlaying" class="h-3.5 w-3.5" />
+      <Play v-else class="h-3.5 w-3.5" />
+      <span class="hidden sm:inline">{{ isPlaying ? 'Jeda' : 'Musik' }}</span>
+    </button>
+  </div>
+</template>

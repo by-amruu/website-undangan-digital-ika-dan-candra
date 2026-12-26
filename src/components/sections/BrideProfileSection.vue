@@ -1,0 +1,57 @@
+<script setup lang="ts">
+import { Instagram } from 'lucide-vue-next'
+import type { CoupleProfile } from '@/data/wedding'
+import JawaCard from '@/components/ui/JawaCard.vue'
+
+defineProps<{
+  bride: CoupleProfile
+}>()
+</script>
+
+<template>
+  <section id="bride" class="relative z-20 px-4 py-8 sm:py-10">
+    <div class="mx-auto max-w-xl">
+      <JawaCard>
+        <div class="flex flex-col items-center text-center">
+          <span
+            class="rounded-full border border-[#E8A69E] bg-[#FBE9E6] px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#8E1B2B] uppercase"
+          >
+            {{ bride.roleLabel }}
+          </span>
+
+          <div
+            class="mt-6 w-52 overflow-hidden rounded-t-[7rem] rounded-b-2xl border-2 border-[#B98F54]/60 bg-[#EDE0CC] p-1.5 shadow-md sm:w-60"
+          >
+            <img
+              :src="bride.photo"
+              :alt="bride.photoAlt"
+              loading="lazy"
+              class="aspect-[4/5] w-full rounded-t-[6.4rem] rounded-b-xl object-cover"
+            />
+          </div>
+
+          <h3 class="jawa-font-display mt-6 text-3xl font-semibold text-[#4A1020] sm:text-4xl">
+            {{ bride.fullName }}<span v-if="bride.title">, {{ bride.title }}</span>
+          </h3>
+
+          <p class="mt-3 text-sm text-[#61353F]">
+            {{ bride.childOrder }}
+          </p>
+          <p class="mt-1 text-sm font-semibold text-[#2B1016] sm:text-base">
+            {{ bride.fatherName }} &amp; {{ bride.motherName }}
+          </p>
+
+          <a
+            :href="bride.instagramUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="jawa-btn-secondary mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
+          >
+            <Instagram class="h-3.5 w-3.5 text-[#8E1B2B]" />
+            <span>{{ bride.instagramHandle }}</span>
+          </a>
+        </div>
+      </JawaCard>
+    </div>
+  </section>
+</template>
