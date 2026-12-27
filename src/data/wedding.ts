@@ -148,20 +148,20 @@ export const weddingData: WeddingData = {
     defaultGuestFallback: 'Bapak/Ibu/Saudara/i',
     subtitle: 'The Wedding of',
     openButtonLabel: 'Buka Undangan',
-    coverImage: 'https://placehold.co/1080x1920/f5f0eb/5c4d42?text=Cover+Ika+%26+Candra',
+    coverImage: '/images/wedding/cover-portrait-2.jpg',
   },
 
   // 2) Hero & Countdown
   hero: {
     targetIsoDatetime: '2027-12-12T08:00:00+07:00',
     eventDurationHours: 6,
-    heroImage: 'https://placehold.co/1200x1600/ede6de/5c4d42?text=Hero+Prewedding+Ika+%26+Candra',
+    heroImage: '/images/wedding/cover-portrait-2.jpg',
     tagline: 'Save Our Special Day',
   },
 
   // 3) Foto Pre-Wedding + caption We Found Love + QS Ar-Rum: 21
   preweddingQuote: {
-    image: 'https://placehold.co/1200x900/e9e1d8/5c4d42?text=We+Found+Love',
+    image: '/images/wedding/uploaded-media-0.jpg',
     imageAlt: 'Foto Pre-Wedding Ika dan Candra',
     captionTitle: 'We Found Love',
     verseRef: 'QS. Ar-Rum: 21',
@@ -189,7 +189,7 @@ export const weddingData: WeddingData = {
     motherName: 'Ibu Hj. Siti Aminah',
     instagramHandle: '@ika.placeholder',
     instagramUrl: 'https://instagram.com/ika.placeholder',
-    photo: 'https://placehold.co/800x1000/f3ece4/5c4d42?text=Mempelai+Wanita+Ika',
+    photo: '/images/wedding/foto-solo-wanita-1.jpg',
     photoAlt: 'Foto Mempelai Wanita Ika Putri Rahayu',
   },
 
@@ -204,7 +204,7 @@ export const weddingData: WeddingData = {
     motherName: 'Ibu Rina Kusuma',
     instagramHandle: '@candra.placeholder',
     instagramUrl: 'https://instagram.com/candra.placeholder',
-    photo: 'https://placehold.co/800x1000/ece5dc/5c4d42?text=Mempelai+Pria+Candra',
+    photo: '/images/wedding/foto-solo-laki-1.jpg',
     photoAlt: 'Foto Mempelai Pria Candra Wijaya Pratama',
   },
 
@@ -281,7 +281,7 @@ export const weddingData: WeddingData = {
       title: 'Pertemuan Pertama yang Tak Terduga',
       story:
         'Pertemuan sederhana di sebuah kegiatan komunitas membawa kami pada percakapan panjang yang hangat. Dari sanalah kami mulai saling mengenal dan menemukan banyak kesamaan.',
-      photo: 'https://placehold.co/900x600/f1eae2/5c4d42?text=Story+1+Awal+Bertemu',
+      photo: '/images/wedding/foto-love-story.jpg',
       photoAlt: 'Momen awal bertemu Ika dan Candra',
     },
     {
@@ -291,7 +291,7 @@ export const weddingData: WeddingData = {
       title: 'Mengikat Janji di Hadapan Keluarga',
       story:
         'Dengan niat tulus dan restu kedua orang tua, kami melangkah lebih dekat melalui prosesi lamaran sederhana yang penuh kehangatan dan doa.',
-      photo: 'https://placehold.co/900x600/ebe3da/5c4d42?text=Story+2+Lamaran',
+      photo: '/images/wedding/uploaded-media-1.jpg',
       photoAlt: 'Momen lamaran Ika dan Candra',
     },
     {
@@ -301,7 +301,7 @@ export const weddingData: WeddingData = {
       title: 'Memulai Babak Baru Bersama',
       story:
         'InsyaAllah kami akan menyatukan langkah dalam ikatan suci pernikahan. Doa restu dari Bapak/Ibu/Saudara/i adalah hadiah terindah bagi perjalanan kami.',
-      photo: 'https://placehold.co/900x600/e6ddd2/5c4d42?text=Story+3+Menikah',
+      photo: '/images/wedding/uploaded-media-2.jpg',
       photoAlt: 'Foto bersama Ika dan Candra menuju hari pernikahan',
     },
   ],
@@ -310,45 +310,59 @@ export const weddingData: WeddingData = {
   gallery: [
     {
       id: 'gal-1',
-      src: 'https://placehold.co/800x1000/f4ede5/5c4d42?text=Photobooth+1',
-      alt: 'Photobooth pre-wedding 1 Ika dan Candra',
-      caption: 'Senyum hangat di sesi photobooth pertama kami.',
-      aspectRatio: 'portrait',
+      src: '/images/wedding/uploaded-media-0.jpg',
+      alt: 'Pre-wedding Ika dan Candra 1',
+      caption: 'Senyum hangat di setiap langkah bersama.',
+      aspectRatio: 'landscape',
     },
     {
       id: 'gal-2',
-      src: 'https://placehold.co/800x1000/ede5dc/5c4d42?text=Photobooth+2',
-      alt: 'Photobooth pre-wedding 2 Ika dan Candra',
+      src: '/images/wedding/uploaded-media-1.jpg',
+      alt: 'Pre-wedding Ika dan Candra 2',
       caption: 'Tertawa lepas menikmati momen berdua.',
-      aspectRatio: 'portrait',
+      aspectRatio: 'landscape',
     },
     {
       id: 'gal-3',
-      src: 'https://placehold.co/1000x800/e8dfd5/5c4d42?text=Photobooth+3',
-      alt: 'Photobooth pre-wedding 3 Ika dan Candra',
+      src: '/images/wedding/uploaded-media-2.jpg',
+      alt: 'Pre-wedding Ika dan Candra 3',
       caption: 'Langkah kecil menuju hari yang dinanti.',
       aspectRatio: 'landscape',
     },
     {
       id: 'gal-4',
-      src: 'https://placehold.co/800x800/f0e8df/5c4d42?text=Photobooth+4',
-      alt: 'Photobooth pre-wedding 4 Ika dan Candra',
-      caption: 'Sederhana namun penuh makna.',
-      aspectRatio: 'square',
+      src: '/images/wedding/foto-solo-wanita-2.jpg',
+      alt: 'Potret Mempelai Wanita Ika',
+      caption: 'Anggun dan tenang menyambut hari bahagia.',
+      aspectRatio: 'portrait',
     },
     {
       id: 'gal-5',
-      src: 'https://placehold.co/800x1000/e5dcd1/5c4d42?text=Photobooth+5',
-      alt: 'Photobooth pre-wedding 5 Ika dan Candra',
-      caption: 'Saling menggenggam tangan untuk selamanya.',
+      src: '/images/wedding/foto-solo-laki-2.jpg',
+      alt: 'Potret Mempelai Pria Candra 1',
+      caption: 'Keyakinan hati untuk melangkah bersama.',
       aspectRatio: 'portrait',
     },
     {
       id: 'gal-6',
-      src: 'https://placehold.co/1000x800/efe7de/5c4d42?text=Photobooth+6',
-      alt: 'Photobooth pre-wedding 6 Ika dan Candra',
-      caption: 'Terima kasih telah menjadi bagian dari cerita kami.',
+      src: '/images/wedding/foto-solo-laki-3.jpg',
+      alt: 'Potret Mempelai Pria Candra 2',
+      caption: 'Menanti momen indah yang telah lama didoakan.',
+      aspectRatio: 'portrait',
+    },
+    {
+      id: 'gal-7',
+      src: '/images/wedding/foto-love-story.jpg',
+      alt: 'Foto kebersamaan Ika dan Candra',
+      caption: 'Sederhana namun penuh makna.',
       aspectRatio: 'landscape',
+    },
+    {
+      id: 'gal-8',
+      src: '/images/wedding/cover-portrait-2.jpg',
+      alt: 'Potret bersama Ika dan Candra',
+      caption: 'Terima kasih telah menjadi bagian dari cerita kami.',
+      aspectRatio: 'portrait',
     },
   ],
 
@@ -396,13 +410,13 @@ export const weddingData: WeddingData = {
     coupleDisplayName: 'Ika & Candra',
     thankYouCaption:
       'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.',
-    photo: 'https://placehold.co/1200x800/ece4db/5c4d42?text=Closing+Ika+%26+Candra',
+    photo: '/images/wedding/foto-penutup.jpg',
     photoAlt: 'Foto penutup Ika dan Candra',
     contactName: 'Keluarga Ika & Candra',
     contactPhone: '+62 812-0000-0000',
     contactWhatsappUrl: 'https://wa.me/6281200000000',
     creditText: 'Designed with love by : @by.amruu',
-    backgroundMusicUrl: '/audio/wedding-bgm-placeholder.mp3',
-    backgroundMusicTitle: 'Lagu Latar Pernikahan (Placeholder)',
+    backgroundMusicUrl: '/audio/cover-song-dinda-by-herjunawa.mp3',
+    backgroundMusicTitle: 'Dinda (Cover by Herjunawa)',
   },
 }
