@@ -401,8 +401,7 @@ export const weddingData: WeddingData = {
     maxMessageLength: 500,
     minMessageLength: 3,
     cooldownSeconds: 30,
-    moderationNotice:
-      'Ucapan Anda akan tampil setelah melalui proses moderasi singkat oleh mempelai.',
+    moderationNotice: 'Ucapan Anda akan langsung tampil di daftar ucapan.',
   },
 
   // 11) Wedding Gift

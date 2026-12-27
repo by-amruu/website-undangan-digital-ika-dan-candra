@@ -12,7 +12,7 @@ create table if not exists public.wishes (
   name text not null,
   attendance text not null check (attendance in ('hadir', 'tidak_hadir')),
   message text not null,
-  is_approved boolean not null default false,
+  is_approved boolean not null default true,
   created_at timestamptz not null default now(),
 
   -- Constraint panjang teks agar aman dari spam payload besar
@@ -24,9 +24,11 @@ create table if not exists public.wishes (
   )
 );
 
--- Pastikan kolom is_approved tersedia jika tabel public.wishes sudah ada sebelumnya
+-- Pastikan kolom is_approved tersedia dan default true jika tabel public.wishes sudah ada sebelumnya
 alter table public.wishes
-  add column if not exists is_approved boolean not null default false;
+  add column if not exists is_approved boolean not null default true;
+alter table public.wishes
+  alter column is_approved set default true;
 
 -- Index untuk query pagination ucapan yang sudah disetujui dan moderasi admin
 create index if not exists idx_wishes_approved_created_at
@@ -44,19 +46,21 @@ alter table public.wishes enable row level security;
 
 -- Bersihkan policy lama jika script dijalankan ulang
 drop policy if exists "Anon can insert unapproved wishes" on public.wishes;
+drop policy if exists "Anon can insert approved wishes" on public.wishes;
 drop policy if exists "Anon can select approved wishes" on public.wishes;
 drop policy if exists "Authenticated admin can select all wishes" on public.wishes;
 drop policy if exists "Authenticated admin can update wishes" on public.wishes;
 drop policy if exists "Authenticated admin can delete wishes" on public.wishes;
 
--- 3. Policy untuk publik (anon)
--- Publik hanya boleh INSERT dengan is_approved = false dan panjang teks sesuai batas
-create policy "Anon can insert unapproved wishes"
+-- 4. Policy untuk publik (anon)
+-- Publik hanya boleh INSERT dengan is_approved = true dan panjang teks sesuai batas
+-- UPDATE dan DELETE tetap diblokir untuk anon
+create policy "Anon can insert approved wishes"
   on public.wishes
   for insert
   to anon
   with check (
-    is_approved = false
+    is_approved = true
     and char_length(btrim(name)) between 1 and 100
     and char_length(btrim(message)) between 3 and 500
     and attendance in ('hadir', 'tidak_hadir')

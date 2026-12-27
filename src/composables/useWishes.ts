@@ -29,14 +29,6 @@ const DEFAULT_MOCK_WISHES: WishRow[] = [
     is_approved: true,
     created_at: '2026-12-21T13:30:00.000Z',
   },
-  {
-    id: 'mock-3',
-    name: 'Nadia Putri (Menunggu Moderasi)',
-    attendance: 'hadir',
-    message: 'InsyaAllah hadir di acara resepsi! Semoga lancar sampai hari H.',
-    is_approved: false,
-    created_at: '2026-12-22T16:45:00.000Z',
-  },
 ]
 
 export function sanitizeWishInput(value: string): string {
@@ -195,15 +187,15 @@ export function useWishes(pageSize = weddingData.wishesConfig.pageSize) {
           name: cleanName,
           attendance: payload.attendance,
           message: cleanMessage,
-          is_approved: false,
+          is_approved: true,
           created_at: new Date().toISOString(),
         }
         writeLocalWishes([newRow, ...current])
         markRateLimit()
+        await fetchApprovedWishes(1)
         return {
           ok: true,
-          message:
-            'Terima kasih! Ucapan Anda tersimpan (mode preview lokal) dan menunggu moderasi.',
+          message: 'Terima kasih! Ucapan dan doa Anda telah berhasil dikirim.',
         }
       }
 
@@ -211,15 +203,16 @@ export function useWishes(pageSize = weddingData.wishesConfig.pageSize) {
         name: cleanName,
         attendance: payload.attendance,
         message: cleanMessage,
-        is_approved: false,
+        is_approved: true,
       })
 
       if (sbError) throw sbError
 
       markRateLimit()
+      await fetchApprovedWishes(1)
       return {
         ok: true,
-        message: weddingData.wishesConfig.moderationNotice,
+        message: 'Terima kasih! Ucapan dan doa Anda telah berhasil dikirim.',
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Gagal mengirim ucapan.'
