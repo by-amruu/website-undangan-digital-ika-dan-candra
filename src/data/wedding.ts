@@ -142,8 +142,8 @@ export interface WeddingData {
 export const weddingData: WeddingData = {
   // 1) Cover
   cover: {
-    brideNickname: 'Ika',
-    groomNickname: 'Candra',
+    brideNickname: '',
+    groomNickname: '',
     eventDateDisplay: 'Minggu, 12 Desember 2027',
     defaultGuestFallback: 'Bapak/Ibu/Saudara/i',
     subtitle: 'The Wedding of',
@@ -181,31 +181,31 @@ export const weddingData: WeddingData = {
   // 5) Profil Mempelai Wanita
   bride: {
     roleLabel: 'Mempelai Wanita',
-    nickname: 'Ika',
-    fullName: 'Ika Putri Rahayu',
-    title: 'S.Pd.',
+    nickname: '',
+    fullName: '',
+    title: '',
     childOrder: 'Putri pertama dari',
-    fatherName: 'Bapak H. Ahmad Santoso',
-    motherName: 'Ibu Hj. Siti Aminah',
+    fatherName: '',
+    motherName: '',
     instagramHandle: '@ika.placeholder',
     instagramUrl: 'https://instagram.com/ika.placeholder',
     photo: '/images/wedding/foto-solo-wanita-1.jpg',
-    photoAlt: 'Foto Mempelai Wanita Ika Putri Rahayu',
+    photoAlt: 'Foto Mempelai Wanita',
   },
 
   // 6) Profil Mempelai Pria
   groom: {
     roleLabel: 'Mempelai Pria',
-    nickname: 'Candra',
-    fullName: 'Candra Wijaya Pratama',
-    title: 'S.Kom.',
+    nickname: '',
+    fullName: '',
+    title: '',
     childOrder: 'Putra kedua dari',
-    fatherName: 'Bapak Hendra Wijaya',
-    motherName: 'Ibu Rina Kusuma',
+    fatherName: '',
+    motherName: '',
     instagramHandle: '@candra.placeholder',
     instagramUrl: 'https://instagram.com/candra.placeholder',
     photo: '/images/wedding/foto-solo-laki-1.jpg',
-    photoAlt: 'Foto Mempelai Pria Candra Wijaya Pratama',
+    photoAlt: 'Foto Mempelai Pria',
   },
 
   // 7) Save the Date: Akad Nikah, Resepsi, Ngunduh Mantu
@@ -434,7 +434,7 @@ export const weddingData: WeddingData = {
   // 12) Closing
   closing: {
     happyFamilyLabel: 'Kami yang Berbahagia',
-    coupleDisplayName: 'Ika & Candra',
+    coupleDisplayName: '',
     thankYouCaption:
       'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.',
     photo: '/images/wedding/foto-penutup.jpg',
