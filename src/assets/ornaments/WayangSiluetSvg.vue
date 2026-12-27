@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+
 withDefaults(
   defineProps<{
     side?: 'left' | 'right'
@@ -9,6 +11,8 @@ withDefaults(
     className: 'w-24 h-36',
   },
 )
+
+const uid = useId()
 </script>
 
 <template>
@@ -19,31 +23,37 @@ withDefaults(
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <!-- Mahkota / Gelung Supit Urang Khas Wayang Kulit Jawa -->
+    <defs>
+      <!-- Siluet Padat Burgundy Velvet + Rim Emas -->
+      <linearGradient :id="`wayangBody-${uid}`" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#6B1428" />
+        <stop offset="50%" stop-color="#420C1B" />
+        <stop offset="100%" stop-color="#22050D" />
+      </linearGradient>
+      <linearGradient :id="`wayangGold-${uid}`" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF0CF" />
+        <stop offset="50%" stop-color="#D4B078" />
+        <stop offset="100%" stop-color="#8C6229" />
+      </linearGradient>
+    </defs>
+
+    <!-- Mahkota / Gelung Supit Urang Padat Emas -->
     <path
       d="M70 36
-         C58 28, 52 16, 60 9
-         C68 3, 81 7, 84 17
-         C86 24, 81 30, 75 31
-         C70 32, 66 28, 68 23
-         C70 19, 75 19, 77 22"
-      stroke="currentColor"
-      stroke-width="2.1"
-      stroke-linecap="round"
-      fill="currentColor"
-      fill-opacity="0.16"
+         C56 28, 50 15, 59 8
+         C68 2, 82 6, 85 17
+         C87 25, 81 32, 74 33
+         C68 33, 64 28, 67 22
+         C69 18, 75 18, 77 22"
+      :fill="`url(#wayangGold-${uid})`"
     />
-    <!-- Sumping (Hiasan Telinga Melengkung ke Belakang) -->
+    <!-- Sumping (Hiasan Telinga Emas) -->
     <path
-      d="M66 44C54 40 46 32 45 22C52 24 58 29 63 36"
-      fill="currentColor"
-      fill-opacity="0.2"
-      stroke="currentColor"
-      stroke-width="1.4"
-      stroke-linejoin="round"
+      d="M66 44C54 40 46 32 45 21C53 23 59 29 64 37Z"
+      :fill="`url(#wayangGold-${uid})`"
     />
 
-    <!-- Profil Wajah Wayang (Hidung Mancung & Dagu Runcing Khas Jawa) + Tubuh -->
+    <!-- Siluet Tubuh Wayang Kulit Padat -->
     <path
       d="M74 34
          C83 34, 91 39, 93 46
@@ -61,62 +71,36 @@ withDefaults(
          L67 64
          C62 60, 61 52, 65 45
          C67 40, 70 36, 74 34Z"
-      fill="currentColor"
-      fill-opacity="0.22"
-      stroke="currentColor"
-      stroke-width="1.9"
-      stroke-linejoin="round"
+      :fill="`url(#wayangBody-${uid})`"
     />
 
-    <!-- Detail Mata Wayang (Liyepan / Alus) -->
+    <!-- Tatah Sungging Emas di Dalam Bidang Padat -->
+    <!-- Kace / Kalung Dada -->
     <path
-      d="M84 48C87 47 90 48 92 50"
-      stroke="currentColor"
-      stroke-width="1.3"
-      stroke-linecap="round"
+      d="M69 75C76 83 88 83 95 76L98 85C89 93 75 93 66 85L69 75Z"
+      :fill="`url(#wayangGold-${uid})`"
+      fill-opacity="0.88"
+    />
+    <!-- Sabuk Pending & Motif Jarik Parang -->
+    <rect x="69" y="133" width="28" height="8" rx="2" :fill="`url(#wayangGold-${uid})`" fill-opacity="0.85" />
+    <path
+      d="M67 152L97 146L98 151L66 157L67 152Z"
+      :fill="`url(#wayangGold-${uid})`"
+      fill-opacity="0.55"
+    />
+    <path
+      d="M65 166L100 159L101 164L64 171L65 166Z"
+      :fill="`url(#wayangGold-${uid})`"
+      fill-opacity="0.5"
+    />
+    <!-- Sampur / Selendang Emas -->
+    <path
+      d="M68 136C54 150 47 170 45 190C52 185 58 176 62 165Z"
+      :fill="`url(#wayangGold-${uid})`"
+      fill-opacity="0.72"
     />
 
-    <!-- Kalung / Kace & Kelat Bahu (Ornamen Dada & Lengan) -->
-    <path
-      d="M69 75C76 82 88 82 95 76M66 84C76 92 90 92 98 84"
-      stroke="currentColor"
-      stroke-width="1.4"
-      stroke-linecap="round"
-      stroke-opacity="0.85"
-    />
-    <circle cx="82" cy="87" r="2.2" fill="currentColor" />
-
-    <!-- Sabuk / Pending & Kain Jarik Motif Parang -->
-    <path
-      d="M69 134H97M68 142H98M66 154L96 148M64 166L99 159M62 178L102 170"
-      stroke="currentColor"
-      stroke-width="1.25"
-      stroke-linecap="round"
-      stroke-opacity="0.78"
-    />
-
-    <!-- Selendang / Sampur Melambai -->
-    <path
-      d="M68 136C55 150 48 168 46 188C52 184 57 176 61 166"
-      stroke="currentColor"
-      stroke-width="1.3"
-      stroke-linecap="round"
-      stroke-opacity="0.72"
-    />
-
-    <!-- Tangkai Cempurit & Gapit Bawah -->
-    <path
-      d="M82 204V244"
-      stroke="currentColor"
-      stroke-width="2.4"
-      stroke-linecap="round"
-    />
-    <path
-      d="M124 136L134 176M29 122L18 164"
-      stroke="currentColor"
-      stroke-width="1.2"
-      stroke-linecap="round"
-      stroke-opacity="0.65"
-    />
+    <!-- Tangkai Cempurit Emas -->
+    <rect x="80.5" y="204" width="3" height="40" rx="1.5" :fill="`url(#wayangGold-${uid})`" />
   </svg>
 </template>

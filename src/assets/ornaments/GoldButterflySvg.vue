@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+
 withDefaults(
   defineProps<{
     className?: string
@@ -7,6 +9,8 @@ withDefaults(
     className: 'w-8 h-8',
   },
 )
+
+const uid = useId()
 </script>
 
 <template>
@@ -17,28 +21,41 @@ withDefaults(
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <!-- Sayap Kiri -->
+    <defs>
+      <radialGradient :id="`bfWingLeft-${uid}`" cx="65%" cy="35%" r="75%">
+        <stop offset="0%" stop-color="#FFF5DE" />
+        <stop offset="45%" stop-color="#EBD1A4" />
+        <stop offset="82%" stop-color="#E8A69E" />
+        <stop offset="100%" stop-color="#B85D60" />
+      </radialGradient>
+      <radialGradient :id="`bfWingRight-${uid}`" cx="35%" cy="35%" r="75%">
+        <stop offset="0%" stop-color="#FFF5DE" />
+        <stop offset="45%" stop-color="#F3CFC9" />
+        <stop offset="82%" stop-color="#D4B078" />
+        <stop offset="100%" stop-color="#A66E38" />
+      </radialGradient>
+    </defs>
+
+    <!-- Sayap Kiri Penuh Warna Gradasi -->
     <path
-      d="M31 32C22 18 8 12 6 22C4 30 14 36 25 36C15 39 11 47 17 52C23 56 30 46 31 37Z"
-      fill="#EBD1A4"
-      fill-opacity="0.72"
-      stroke="#D4B078"
-      stroke-width="1.3"
+      d="M31 31C22 15 6 10 5 22C4 31 15 37 26 36C15 39 11 48 18 53C24 57 30 47 31 37Z"
+      :fill="`url(#bfWingLeft-${uid})`"
     />
-    <!-- Sayap Kanan -->
+    <!-- Highlight Kilau Sayap Kiri -->
+    <ellipse cx="16" cy="24" rx="5" ry="3" transform="rotate(-24 16 24)" fill="#FFFDF7" fill-opacity="0.65" />
+    <circle cx="21" cy="44" r="2.2" fill="#FFF8E7" fill-opacity="0.6" />
+
+    <!-- Sayap Kanan Penuh Warna Gradasi -->
     <path
-      d="M33 32C42 18 56 12 58 22C60 30 50 36 39 36C49 39 53 47 47 52C41 56 34 46 33 37Z"
-      fill="#F3CFC9"
-      fill-opacity="0.72"
-      stroke="#D4B078"
-      stroke-width="1.3"
+      d="M33 31C42 15 58 10 59 22C60 31 49 37 38 36C49 39 53 48 46 53C40 57 34 47 33 37Z"
+      :fill="`url(#bfWingRight-${uid})`"
     />
-    <!-- Tubuh & Antena -->
-    <path
-      d="M32 22V44M32 24C29 18 26 16 24 15M32 24C35 18 38 16 40 15"
-      stroke="#FCF8F2"
-      stroke-width="1.4"
-      stroke-linecap="round"
-    />
+    <!-- Highlight Kilau Sayap Kanan -->
+    <ellipse cx="48" cy="24" rx="5" ry="3" transform="rotate(24 48 24)" fill="#FFFDF7" fill-opacity="0.65" />
+    <circle cx="43" cy="44" r="2.2" fill="#FFF8E7" fill-opacity="0.6" />
+
+    <!-- Tubuh Emas Hangat -->
+    <ellipse cx="32" cy="34" rx="2" ry="10" fill="#F5E2BC" />
+    <circle cx="32" cy="22" r="2.2" fill="#FFF2D6" />
   </svg>
 </template>

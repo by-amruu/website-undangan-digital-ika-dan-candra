@@ -71,23 +71,25 @@ onUnmounted(() => {
     >
       <!-- LAYER 3D PAPER-CUT GUNUNGAN BERLAPIS (Bingkai Luar -> Tengah -> Dalam) -->
       <div class="relative flex items-center justify-center">
-        <!-- Layer Belakang (Champagne Gold Paper-Cut) -->
+        <!-- Layer Belakang (Champagne Gold Metalik Paper-Cut) -->
         <div
           class="absolute transition-all duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
           :class="phase === 'idle' ? 'scale-90 opacity-0' : 'scale-100 opacity-100'"
         >
           <GununganSvg
-            class-name="w-[22rem] h-[31rem] sm:w-[27rem] sm:h-[38rem] text-[#B98F54] drop-shadow-[0_14px_24px_rgba(66,12,27,0.22)]"
+            tone="gold"
+            class-name="w-[22rem] h-[31rem] sm:w-[27rem] sm:h-[38rem] drop-shadow-[0_18px_28px_rgba(66,12,27,0.28)]"
           />
         </div>
 
-        <!-- Layer Tengah (Burgundy Velvet Paper-Cut) -->
+        <!-- Layer Tengah (Crimson Velvet Paper-Cut) -->
         <div
           class="absolute transition-all duration-[1100ms] delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
           :class="phase === 'idle' ? 'scale-85 opacity-0' : 'scale-95 opacity-100'"
         >
           <GununganSvg
-            class-name="w-[18.5rem] h-[26rem] sm:w-[23rem] sm:h-[32rem] text-[#8E1B2B] drop-shadow-[0_12px_20px_rgba(41,7,16,0.28)]"
+            tone="crimson"
+            class-name="w-[18.5rem] h-[26rem] sm:w-[23rem] sm:h-[32rem] drop-shadow-[0_14px_22px_rgba(41,7,16,0.35)]"
           />
         </div>
 
@@ -106,7 +108,8 @@ onUnmounted(() => {
             :class="phase === 'splitting' || phase === 'zooming' ? '-translate-x-[58%]' : 'translate-x-0'"
           >
             <GununganSvg
-              class-name="h-full w-full text-[#420C1B] drop-shadow-[0_8px_16px_rgba(41,7,16,0.35)]"
+              tone="velvet"
+              class-name="h-full w-full drop-shadow-[0_10px_18px_rgba(41,7,16,0.42)]"
             />
           </div>
 
@@ -117,7 +120,8 @@ onUnmounted(() => {
             :class="phase === 'splitting' || phase === 'zooming' ? 'translate-x-[58%]' : 'translate-x-0'"
           >
             <GununganSvg
-              class-name="h-full w-full text-[#420C1B] drop-shadow-[0_8px_16px_rgba(41,7,16,0.35)]"
+              tone="velvet"
+              class-name="h-full w-full drop-shadow-[0_10px_18px_rgba(41,7,16,0.42)]"
             />
           </div>
         </div>
