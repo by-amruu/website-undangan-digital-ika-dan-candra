@@ -21,30 +21,40 @@ const transformMap: Record<string, string> = {
 <template>
   <svg
     :class="[className, transformMap[position]]"
-    viewBox="0 0 64 64"
+    viewBox="0 0 72 72"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
+    <!-- Bingkai Ukiran Gebyok Sudut -->
     <path
-      d="M4 58V14C4 8.5 8.5 4 14 4H58"
+      d="M4 66V18C4 10.3 10.3 4 18 4H66"
       stroke="currentColor"
-      stroke-width="1.6"
+      stroke-width="1.8"
       stroke-linecap="round"
     />
     <path
-      d="M11 46V16C11 13.2 13.2 11 16 11H46"
+      d="M11 54V20C11 15 15 11 20 11H54"
       stroke="currentColor"
-      stroke-width="1"
-      stroke-opacity="0.65"
+      stroke-width="1.1"
+      stroke-opacity="0.7"
       stroke-linecap="round"
     />
+    <!-- Sulur Ukiran Jawa -->
     <path
-      d="M16 24C16 19.5 19.5 16 24 16"
+      d="M16 32C16 23 23 16 32 16"
       stroke="currentColor"
       stroke-width="1.4"
       stroke-linecap="round"
     />
-    <circle cx="15" cy="15" r="2.2" fill="currentColor" />
+    <path
+      d="M20 20L27 27M16 42C20 42 22 39 22 36M42 16C42 20 39 22 36 22"
+      stroke="currentColor"
+      stroke-width="1.1"
+      stroke-linecap="round"
+      stroke-opacity="0.75"
+    />
+    <circle cx="16" cy="16" r="2.6" fill="currentColor" />
+    <circle cx="28" cy="28" r="1.6" fill="currentColor" fill-opacity="0.75" />
   </svg>
 </template>

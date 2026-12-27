@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import '@/styles/theme.css'
 import { weddingData } from '@/data/wedding'
 import { useGuestName } from '@/composables/useGuestName'
@@ -8,6 +8,7 @@ import { useAudio } from '@/composables/useAudio'
 import { useWishes } from '@/composables/useWishes'
 import { useCalendar } from '@/composables/useCalendar'
 
+import ScrollProgressBar from '@/components/ui/ScrollProgressBar.vue'
 import WayangParallaxLayer from '@/components/ui/WayangParallaxLayer.vue'
 import FloatingAudioControl from '@/components/ui/FloatingAudioControl.vue'
 
@@ -25,6 +26,8 @@ import WeddingGiftSection from '@/components/sections/WeddingGiftSection.vue'
 import ClosingSection from '@/components/sections/ClosingSection.vue'
 
 const isOpened = ref(false)
+const coverMounted = ref(true)
+let revealObserver: IntersectionObserver | null = null
 
 const { guestName, hasCustomGuest } = useGuestName()
 const countdown = useCountdown({
@@ -40,13 +43,48 @@ const syncScrollLock = (locked: boolean) => {
   document.body.style.overflow = locked ? 'hidden' : ''
 }
 
-watch(isOpened, (opened) => {
+const setupRevealObserver = () => {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+  const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+  if (targets.length === 0) return
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduced || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'))
+    return
+  }
+
+  revealObserver?.disconnect()
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          revealObserver?.unobserve(entry.target)
+        }
+      })
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+  )
+
+  targets.forEach((el) => revealObserver?.observe(el))
+}
+
+watch(isOpened, async (opened) => {
   syncScrollLock(!opened)
+  if (opened) {
+    await nextTick()
+    setupRevealObserver()
+  }
 })
 
-const handleOpenInvitation = async () => {
+const handleOpenStart = async () => {
   isOpened.value = true
   await audio.play()
+}
+
+const handleOpenComplete = () => {
+  coverMounted.value = false
 }
 
 onMounted(() => {
@@ -56,22 +94,25 @@ onMounted(() => {
 
 onUnmounted(() => {
   syncScrollLock(false)
+  revealObserver?.disconnect()
 })
 </script>
 
 <template>
-  <div class="jawa-invitation jawa-batik-bg min-h-screen relative">
-    <!-- 1) Cover Lock (Layar penuh sampai tombol Buka Undangan diklik) -->
-    <Transition name="cover-slide">
-      <CoverSection
-        v-if="!isOpened"
-        :cover="weddingData.cover"
-        :guest-name="guestName"
-        @open="handleOpenInvitation"
-      />
-    </Transition>
+  <div class="jawa-invitation jawa-batik-kawung-light min-h-screen relative">
+    <!-- Scroll Progress Bar Tipis Champagne-Gold -->
+    <ScrollProgressBar :active="isOpened" />
 
-    <!-- Layer Animasi Parallax Adat Jawa (Wayang & Gunungan) -->
+    <!-- 1) Cover Lock dengan Slowmotion-Parallax & Curtain/Gunungan Split -->
+    <CoverSection
+      v-if="coverMounted"
+      :cover="weddingData.cover"
+      :guest-name="guestName"
+      @open-start="handleOpenStart"
+      @open-complete="handleOpenComplete"
+    />
+
+    <!-- Layer Animasi Parallax Adat Jawa (Wayang & Gunungan Bergantian) -->
     <WayangParallaxLayer :active="isOpened" />
 
     <!-- Konten Utama 11 Bagian Setelah Cover -->

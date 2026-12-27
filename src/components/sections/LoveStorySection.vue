@@ -11,49 +11,58 @@ defineProps<{
 <template>
   <section id="love-story" class="relative z-20 px-4 py-14 sm:py-20">
     <div class="mx-auto max-w-4xl">
-      <SectionHeading
-        eyebrow="Perjalanan Cinta"
-        title="Love Story"
-        subtitle="Kisah singkat perjalanan kami hingga melangkah bersama menuju pelaminan."
-      />
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="Perjalanan Cinta"
+          title="Love Story"
+          subtitle="Kisah singkat perjalanan kami hingga melangkah bersama menuju pelaminan."
+        />
+      </div>
 
       <div class="mt-10 space-y-6">
-        <JawaCard v-for="(story, index) in stories" :key="story.id">
-          <div
-            class="grid items-center gap-6 md:grid-cols-2"
-            :class="index % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''"
-          >
-            <div class="overflow-hidden rounded-2xl border border-[#B98F54]/40 bg-[#EDE0CC]">
-              <img
-                :src="story.photo"
-                :alt="story.photoAlt"
-                loading="lazy"
-                class="aspect-[3/2] w-full object-cover"
-              />
-            </div>
-
-            <div class="space-y-2.5 text-left">
-              <div class="flex flex-wrap items-center gap-2">
-                <span
-                  class="rounded-full bg-[#8E1B2B] px-3 py-1 text-[11px] font-semibold tracking-wider text-[#FCF8F2] uppercase"
-                >
-                  {{ story.phase }}
-                </span>
-                <span class="text-xs font-semibold text-[#61353F]">
-                  {{ story.dateLabel }}
-                </span>
+        <div
+          v-for="(story, index) in stories"
+          :key="story.id"
+          data-reveal
+          :data-reveal-delay="String((index % 3) + 1)"
+        >
+          <JawaCard>
+            <div
+              class="grid items-center gap-6 md:grid-cols-2"
+              :class="index % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''"
+            >
+              <div class="overflow-hidden rounded-2xl border border-[#B98F54]/45 bg-[#EDE0CC]">
+                <img
+                  :src="story.photo"
+                  :alt="story.photoAlt"
+                  loading="lazy"
+                  class="aspect-[3/2] w-full object-cover transition duration-700 group-hover/card:scale-[1.04]"
+                />
               </div>
 
-              <h3 class="jawa-font-display text-2xl font-semibold text-[#4A1020] sm:text-3xl">
-                {{ story.title }}
-              </h3>
+              <div class="space-y-2.5 text-left">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span
+                    class="jawa-font-regal rounded-full bg-[#8E1B2B] px-3 py-1 text-[10px] font-semibold tracking-wider text-[#FCF8F2] uppercase"
+                  >
+                    {{ story.phase }}
+                  </span>
+                  <span class="text-xs font-semibold text-[#5D303A]">
+                    {{ story.dateLabel }}
+                  </span>
+                </div>
 
-              <p class="text-sm leading-relaxed text-[#2B1016] sm:text-base">
-                {{ story.story }}
-              </p>
+                <h3 class="jawa-font-display text-2xl font-semibold text-[#420C1B] sm:text-3xl">
+                  {{ story.title }}
+                </h3>
+
+                <p class="text-sm leading-relaxed text-[#2B1016] sm:text-base">
+                  {{ story.story }}
+                </p>
+              </div>
             </div>
-          </div>
-        </JawaCard>
+          </JawaCard>
+        </div>
       </div>
     </div>
   </section>

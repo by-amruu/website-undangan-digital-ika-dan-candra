@@ -1,10 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
 :root {
-  /* Palet Adat Jawa Elegan: Merah, Burgundy, Pink Salem, Champagne */
-  --jawa-burgundy-950: #330a15;
-  --jawa-burgundy-900: #4a1020;
-  --jawa-burgundy-800: #5f182c;
+  /* Palet Adat Jawa Keraton: Merah Crimson, Burgundy Velvet, Pink Salem, Champagne Gold */
+  --jawa-burgundy-950: #290710;
+  --jawa-burgundy-900: #420c1b;
+  --jawa-burgundy-800: #5c1528;
   --jawa-crimson-700: #8e1b2b;
   --jawa-crimson-600: #a82436;
   --jawa-salem-300: #e8a69e;
@@ -15,16 +13,19 @@
   --jawa-champagne-200: #ede0cc;
   --jawa-champagne-300: #dec7a6;
   --jawa-gold-500: #b98f54;
-  --jawa-gold-400: #cfa970;
+  --jawa-gold-400: #d4b078;
+  --jawa-gold-300: #ebd1a4;
 
   /* Teks dengan kontras tinggi */
   --jawa-ink: #2b1016;
-  --jawa-ink-muted: #61353f;
+  --jawa-ink-muted: #5d303a;
   --jawa-on-dark: #fcf8f2;
   --jawa-on-dark-muted: #f3cfc9;
 
-  /* Tipografi */
+  /* Tipografi Keraton Modern */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-regal: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-arabic: 'Amiri', 'Times New Roman', serif;
 }
@@ -41,91 +42,251 @@
   font-family: var(--font-display);
 }
 
+.jawa-font-regal {
+  font-family: var(--font-regal);
+}
+
+.jawa-font-script {
+  font-family: var(--font-script);
+}
+
 .jawa-font-arabic {
   font-family: var(--font-arabic);
 }
 
-/* Pola batik kawung halus sebagai tekstur latar */
-.jawa-batik-bg {
+/* =========================================================
+   POLA BATIK JAWA (KAWUNG & PARANG) - HALUS & MEWAH
+   ========================================================= */
+
+/* Batik Kawung Terang (Champagne) */
+.jawa-batik-bg,
+.jawa-batik-kawung-light {
   background-color: var(--jawa-champagne-50);
-  background-image:
-    radial-gradient(circle at 24px 24px, rgba(142, 27, 43, 0.045) 2px, transparent 2.5px),
-    radial-gradient(circle at 0 0, rgba(185, 143, 84, 0.06) 2px, transparent 2.5px);
-  background-size: 48px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%238E1B2B' stroke-opacity='0.065' stroke-width='1'%3E%3Cellipse cx='32' cy='16' rx='10' ry='14'/%3E%3Cellipse cx='32' cy='48' rx='10' ry='14'/%3E%3Cellipse cx='16' cy='32' rx='14' ry='10'/%3E%3Cellipse cx='48' cy='32' rx='14' ry='10'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23B98F54' fill-opacity='0.11' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
 }
 
+/* Batik Parang Terang (Alternating Section) */
+.jawa-batik-parang-light {
+  background-color: #f9f2e7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B98F54' stroke-opacity='0.12' stroke-width='1.1'%3E%3Cpath d='M-10 20 C 10 0, 30 40, 50 20 C 70 0, 90 40, 110 20'/%3E%3Cpath d='M-10 60 C 10 40, 30 80, 50 60 C 70 40, 90 80, 110 60'/%3E%3Ccircle cx='20' cy='20' r='2' fill='%238E1B2B' fill-opacity='0.08' stroke='none'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%238E1B2B' fill-opacity='0.08' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Batik Kawung Gelap (Burgundy Velvet) */
 .jawa-batik-dark {
   background-color: var(--jawa-burgundy-900);
   background-image:
-    radial-gradient(circle at 20px 20px, rgba(232, 166, 158, 0.08) 1.5px, transparent 2px),
-    radial-gradient(circle at 0 0, rgba(207, 169, 112, 0.08) 1.5px, transparent 2px);
-  background-size: 40px 40px;
+    radial-gradient(ellipse at 50% 25%, rgba(212, 176, 120, 0.14) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D4B078' stroke-opacity='0.12' stroke-width='1'%3E%3Cellipse cx='32' cy='16' rx='10' ry='14'/%3E%3Cellipse cx='32' cy='48' rx='10' ry='14'/%3E%3Cellipse cx='16' cy='32' rx='14' ry='10'/%3E%3Cellipse cx='48' cy='32' rx='14' ry='10'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23E8A69E' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 64px 64px;
 }
 
-/* Kartu adat Jawa */
+/* =========================================================
+   KARTU ADAT JAWA & INTERAKSI GLOW
+   ========================================================= */
+
 .jawa-card {
-  background: linear-gradient(180deg, rgba(252, 248, 242, 0.96) 0%, rgba(247, 239, 226, 0.96) 100%);
-  border: 1px solid rgba(185, 143, 84, 0.38);
+  background: linear-gradient(180deg, rgba(252, 248, 242, 0.97) 0%, rgba(246, 237, 223, 0.97) 100%);
+  border: 1px solid rgba(185, 143, 84, 0.42);
   box-shadow:
-    0 12px 32px -12px rgba(74, 16, 32, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    0 14px 36px -14px rgba(66, 12, 27, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease;
+}
+
+.jawa-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 176, 120, 0.85);
+  box-shadow:
+    0 22px 44px -16px rgba(66, 12, 27, 0.24),
+    0 0 0 1px rgba(212, 176, 120, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .jawa-card-dark {
-  background: linear-gradient(180deg, rgba(74, 16, 32, 0.94) 0%, rgba(51, 10, 21, 0.96) 100%);
-  border: 1px solid rgba(207, 169, 112, 0.35);
-  box-shadow: 0 18px 40px -16px rgba(24, 4, 10, 0.55);
+  background: linear-gradient(165deg, rgba(74, 14, 31, 0.95) 0%, rgba(41, 7, 16, 0.97) 100%);
+  border: 1px solid rgba(212, 176, 120, 0.42);
+  box-shadow:
+    0 22px 50px -18px rgba(20, 3, 8, 0.65),
+    inset 0 1px 0 rgba(235, 209, 164, 0.18);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease;
 }
 
-/* Tombol utama & sekunder */
+.jawa-card-dark.jawa-card-interactive:hover {
+  border-color: rgba(235, 209, 164, 0.72);
+  box-shadow:
+    0 26px 56px -16px rgba(20, 3, 8, 0.78),
+    0 0 24px -6px rgba(212, 176, 120, 0.25);
+}
+
+/* =========================================================
+   TOMBOL DENGAN KILAU EMAS (GOLD SHIMMER) & FEEDBACK TAKTIL
+   ========================================================= */
+
 .jawa-btn-primary {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, var(--jawa-crimson-700) 0%, var(--jawa-burgundy-900) 100%);
   color: var(--jawa-on-dark);
-  border: 1px solid rgba(207, 169, 112, 0.45);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  border: 1px solid rgba(212, 176, 120, 0.58);
+  box-shadow: 0 8px 22px -8px rgba(66, 12, 27, 0.55);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.jawa-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(235, 209, 164, 0.36) 48%,
+    rgba(255, 248, 232, 0.52) 52%,
+    transparent 80%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .jawa-btn-primary:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 8px 20px -6px rgba(142, 27, 43, 0.45);
-  transform: translateY(-1px);
+  filter: brightness(1.07);
+  border-color: rgba(235, 209, 164, 0.85);
+  box-shadow:
+    0 12px 26px -8px rgba(142, 27, 43, 0.55),
+    0 0 18px -4px rgba(212, 176, 120, 0.35);
+  transform: translateY(-2px);
+}
+
+.jawa-btn-primary:hover::after {
+  transform: translateX(130%) skewX(-18deg);
 }
 
 .jawa-btn-primary:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.975);
 }
 
 .jawa-btn-secondary {
   background-color: var(--jawa-champagne-100);
   color: var(--jawa-burgundy-900);
   border: 1px solid rgba(142, 27, 43, 0.32);
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
 }
 
 .jawa-btn-secondary:hover {
   background-color: var(--jawa-salem-100);
   border-color: var(--jawa-crimson-700);
-  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px rgba(142, 27, 43, 0.32);
+  transform: translateY(-1.5px);
 }
 
-/* Transisi pembukaan Cover */
-.cover-slide-leave-active {
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+.jawa-btn-secondary:active {
+  transform: translateY(0) scale(0.98);
 }
 
-.cover-slide-leave-to {
-  transform: translateY(-100%);
+/* =========================================================
+   SCROLL CHOREOGRAPHY (STAGGERED SLOW-MOTION REVEAL)
+   ========================================================= */
+
+[data-reveal] {
   opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-/* Animasi halus untuk ornamen & piringan audio */
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-reveal-delay='1'] {
+  transition-delay: 100ms;
+}
+[data-reveal-delay='2'] {
+  transition-delay: 200ms;
+}
+[data-reveal-delay='3'] {
+  transition-delay: 300ms;
+}
+
+/* =========================================================
+   ANIMASI SLOW-MOTION INTRO, PARTIKEL EMAS & COUNTDOWN
+   ========================================================= */
+
 @keyframes jawa-float {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes jawa-wayang-sway-left {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(4px, -10px, 0) rotate(1.4deg);
+  }
+}
+
+@keyframes jawa-wayang-sway-right {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(1.2deg);
+  }
+  50% {
+    transform: translate3d(-4px, -10px, 0) rotate(-1.4deg);
+  }
+}
+
+@keyframes jawa-kelir-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes jawa-dust-drift {
+  0% {
+    transform: translate3d(0, 12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(18px, -105vh, 0) rotate(140deg);
+    opacity: 0;
   }
 }
 
@@ -138,37 +299,94 @@
   }
 }
 
+@keyframes jawa-digit-pop {
+  0% {
+    opacity: 0.35;
+    transform: translateY(-6px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .jawa-animate-float {
-  animation: jawa-float 6s ease-in-out infinite;
+  animation: jawa-float 7s ease-in-out infinite;
+}
+
+.jawa-animate-wayang-left {
+  animation: jawa-wayang-sway-left 8.5s ease-in-out infinite;
+}
+
+.jawa-animate-wayang-right {
+  animation: jawa-wayang-sway-right 9s ease-in-out infinite;
+}
+
+.jawa-animate-kelir {
+  animation: jawa-kelir-pulse 6.5s ease-in-out infinite;
+}
+
+.jawa-animate-dust {
+  animation: jawa-dust-drift var(--dust-duration, 14s) linear infinite;
+  animation-delay: var(--dust-delay, 0s);
 }
 
 .jawa-animate-spin {
   animation: jawa-spin-slow 10s linear infinite;
 }
 
-/* Hormati preferensi aksesibilitas pengguna */
+.jawa-digit-pop {
+  animation: jawa-digit-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Transisi Modal / Lightbox / Toast */
+.jawa-modal-enter-active,
+.jawa-modal-leave-active {
+  transition: opacity 0.3s ease;
+}
+.jawa-modal-enter-from,
+.jawa-modal-leave-to {
+  opacity: 0;
+}
+
+.jawa-toast-enter-active,
+.jawa-toast-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jawa-toast-enter-from,
+.jawa-toast-leave-to {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+}
+
+/* =========================================================
+   HORMATI PREFERENSI AKSESIBILITAS (REDUCED MOTION)
+   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .jawa-animate-float,
-  .jawa-animate-spin {
+  .jawa-animate-wayang-left,
+  .jawa-animate-wayang-right,
+  .jawa-animate-kelir,
+  .jawa-animate-dust,
+  .jawa-animate-spin,
+  .jawa-digit-pop {
     animation: none !important;
   }
 
-  .cover-slide-leave-active {
-    transition: opacity 0.2s ease !important;
-  }
-
-  .cover-slide-leave-to {
+  [data-reveal] {
+    opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
   }
 
   .jawa-btn-primary,
-  .jawa-btn-secondary {
-    transition: none !important;
-    transform: none !important;
-  }
-
+  .jawa-btn-primary::after,
+  .jawa-btn-secondary,
+  .jawa-card,
+  .jawa-card-dark,
   .jawa-parallax-item {
-    transform: none !important;
     transition: none !important;
+    transform: none !important;
   }
 }

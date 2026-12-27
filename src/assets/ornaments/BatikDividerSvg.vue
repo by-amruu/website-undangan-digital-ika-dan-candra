@@ -12,35 +12,48 @@ withDefaults(
 <template>
   <svg
     :class="className"
-    viewBox="0 0 240 32"
+    viewBox="0 0 260 36"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <path d="M8 16H90" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
-    <path d="M150 16H232" stroke="currentColor" stroke-width="1" stroke-opacity="0.5" />
-    <!-- Motif Kawung Tengah -->
+    <path d="M8 18H92" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55" />
+    <path d="M168 18H252" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55" />
+
+    <!-- Sulur Kiri & Kanan -->
     <path
-      d="M120 4L130 16L120 28L110 16L120 4Z"
+      d="M62 18C68 11 78 11 86 18C78 25 68 25 62 18Z"
       fill="currentColor"
-      fill-opacity="0.16"
-      stroke="currentColor"
-      stroke-width="1.3"
-    />
-    <circle cx="120" cy="16" r="3" fill="currentColor" />
-    <circle cx="99" cy="16" r="2.2" fill="currentColor" fill-opacity="0.65" />
-    <circle cx="141" cy="16" r="2.2" fill="currentColor" fill-opacity="0.65" />
-    <path
-      d="M84 16C88 11 94 11 98 16C94 21 88 21 84 16Z"
+      fill-opacity="0.12"
       stroke="currentColor"
       stroke-width="1.1"
-      stroke-opacity="0.7"
     />
     <path
-      d="M142 16C146 11 152 11 156 16C152 21 146 21 142 16Z"
+      d="M174 18C182 11 192 11 198 18C192 25 182 25 174 18Z"
+      fill="currentColor"
+      fill-opacity="0.12"
       stroke="currentColor"
       stroke-width="1.1"
+    />
+
+    <!-- Motif Kawung & Teratai Tengah -->
+    <path
+      d="M130 4L142 18L130 32L118 18L130 4Z"
+      fill="currentColor"
+      fill-opacity="0.18"
+      stroke="currentColor"
+      stroke-width="1.4"
+    />
+    <path
+      d="M130 9L137 18L130 27L123 18L130 9Z"
+      stroke="currentColor"
+      stroke-width="1"
       stroke-opacity="0.7"
     />
+    <circle cx="130" cy="18" r="3" fill="currentColor" />
+    <circle cx="105" cy="18" r="2.4" fill="currentColor" fill-opacity="0.75" />
+    <circle cx="155" cy="18" r="2.4" fill="currentColor" fill-opacity="0.75" />
+    <circle cx="48" cy="18" r="1.8" fill="currentColor" fill-opacity="0.5" />
+    <circle cx="212" cy="18" r="1.8" fill="currentColor" fill-opacity="0.5" />
   </svg>
 </template>
