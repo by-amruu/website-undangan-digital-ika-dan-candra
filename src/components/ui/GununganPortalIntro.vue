@@ -127,38 +127,38 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- TUMPUKAN BUNGA & WAYANG JAWA BERGANTIAN (STAGGERED SLOW-MOTION) -->
-      <!-- 1. Bunga & Ranting Kiri Bawah -->
+      <!-- TUMPUKAN BUNGA & WAYANG JAWA BERGANTIAN (3-PLANE DOF + STAGGERED SLOW-MOTION) -->
+      <!-- 1. Foreground Plane (Bokeh Depan): Bunga & Ranting Kiri Bawah -->
       <div
-        class="pointer-events-none absolute -bottom-6 -left-8 transition-all duration-[1100ms] delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:left-4"
+        class="jawa-dof-fg pointer-events-none absolute -bottom-8 -left-10 z-20 transition-all duration-[1100ms] delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] sm:left-2"
         :class="
           phase === 'idle'
-            ? '-translate-x-24 translate-y-16 opacity-0'
+            ? '-translate-x-28 translate-y-16 scale-105 opacity-0'
             : phase === 'splitting' || phase === 'zooming'
-              ? '-translate-x-10 translate-y-4 opacity-95'
-              : 'translate-x-0 translate-y-0 opacity-100'
+              ? '-translate-x-12 translate-y-4 scale-110 opacity-95'
+              : 'translate-x-0 translate-y-0 scale-105 opacity-100'
         "
       >
-        <JawaFloralClusterSvg side="left" class-name="w-48 h-48 sm:w-64 sm:h-64 drop-shadow-md" />
+        <JawaFloralClusterSvg side="left" class-name="w-52 h-52 sm:w-68 sm:h-68" />
       </div>
 
-      <!-- 2. Bunga & Ranting Kanan Bawah -->
+      <!-- 2. Foreground Plane (Bokeh Depan): Bunga & Ranting Kanan Bawah -->
       <div
-        class="pointer-events-none absolute -bottom-6 -right-8 transition-all duration-[1100ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:right-4"
+        class="jawa-dof-fg pointer-events-none absolute -bottom-8 -right-10 z-20 transition-all duration-[1100ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] sm:right-2"
         :class="
           phase === 'idle'
-            ? 'translate-x-24 translate-y-16 opacity-0'
+            ? 'translate-x-28 translate-y-16 scale-105 opacity-0'
             : phase === 'splitting' || phase === 'zooming'
-              ? 'translate-x-10 translate-y-4 opacity-95'
-              : 'translate-x-0 translate-y-0 opacity-100'
+              ? 'translate-x-12 translate-y-4 scale-110 opacity-95'
+              : 'translate-x-0 translate-y-0 scale-105 opacity-100'
         "
       >
-        <JawaFloralClusterSvg side="right" class-name="w-48 h-48 sm:w-64 sm:h-64 drop-shadow-md" />
+        <JawaFloralClusterSvg side="right" class-name="w-52 h-52 sm:w-68 sm:h-68" />
       </div>
 
-      <!-- 3. Wayang Jawa Kiri -->
+      <!-- 3. Midground Plane (Tajam): Wayang Jawa Kiri -->
       <div
-        class="pointer-events-none absolute -left-6 bottom-12 transition-all duration-[1200ms] delay-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:left-10"
+        class="pointer-events-none absolute -left-6 bottom-12 z-10 transition-all duration-[1200ms] delay-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] sm:left-10"
         :class="
           phase === 'idle'
             ? '-translate-x-28 opacity-0'
@@ -169,13 +169,13 @@ onUnmounted(() => {
       >
         <WayangSiluetSvg
           side="left"
-          class-name="w-32 h-48 sm:w-44 sm:h-68 text-[#8E1B2B] drop-shadow-[0_6px_14px_rgba(66,12,27,0.28)]"
+          class-name="w-32 h-48 sm:w-44 sm:h-68"
         />
       </div>
 
-      <!-- 4. Wayang Jawa Kanan -->
+      <!-- 4. Midground Plane (Tajam): Wayang Jawa Kanan -->
       <div
-        class="pointer-events-none absolute -right-6 bottom-12 transition-all duration-[1200ms] delay-450 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:right-10"
+        class="pointer-events-none absolute -right-6 bottom-12 z-10 transition-all duration-[1200ms] delay-450 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] sm:right-10"
         :class="
           phase === 'idle'
             ? 'translate-x-28 opacity-0'
@@ -186,24 +186,24 @@ onUnmounted(() => {
       >
         <WayangSiluetSvg
           side="right"
-          class-name="w-32 h-48 sm:w-44 sm:h-68 text-[#420C1B] drop-shadow-[0_6px_14px_rgba(66,12,27,0.28)]"
+          class-name="w-32 h-48 sm:w-44 sm:h-68"
         />
       </div>
 
-      <!-- 5. Bunga & Ranting Emas Atas Kiri -->
+      <!-- 5. Background Plane (Jauh / Blur 2.5px): Bunga & Ranting Emas Atas Kiri -->
       <div
-        class="pointer-events-none absolute -top-8 -left-8 rotate-90 transition-all duration-[1150ms] delay-550 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:left-6"
-        :class="phase === 'idle' ? '-translate-y-20 opacity-0' : 'translate-y-0 opacity-95'"
+        class="jawa-dof-bg pointer-events-none absolute -top-8 -left-8 rotate-90 scale-90 transition-all duration-[1150ms] delay-550 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] sm:left-6"
+        :class="phase === 'idle' ? '-translate-y-20 opacity-0' : 'translate-y-0 opacity-75'"
       >
-        <JawaFloralClusterSvg side="left" class-name="w-40 h-40 sm:w-52 sm:h-52" />
+        <JawaFloralClusterSvg side="left" class-name="w-36 h-36 sm:w-48 sm:h-48" />
       </div>
 
-      <!-- 6. Bunga & Ranting Emas Atas Kanan -->
+      <!-- 6. Background Plane (Jauh / Blur 2.5px): Bunga & Ranting Emas Atas Kanan -->
       <div
-        class="pointer-events-none absolute -top-8 -right-8 -rotate-90 transition-all duration-[1150ms] delay-650 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:right-6"
-        :class="phase === 'idle' ? '-translate-y-20 opacity-0' : 'translate-y-0 opacity-95'"
+        class="jawa-dof-bg pointer-events-none absolute -top-8 -right-8 -rotate-90 scale-90 transition-all duration-[1150ms] delay-650 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] sm:right-6"
+        :class="phase === 'idle' ? '-translate-y-20 opacity-0' : 'translate-y-0 opacity-75'"
       >
-        <JawaFloralClusterSvg side="right" class-name="w-40 h-40 sm:w-52 sm:h-52" />
+        <JawaFloralClusterSvg side="right" class-name="w-36 h-36 sm:w-48 sm:h-48" />
       </div>
 
       <!-- 7. Ranting Emas Bawah Tengah -->

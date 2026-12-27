@@ -350,6 +350,15 @@
   animation: jawa-floral-sway 7.5s ease-in-out infinite;
 }
 
+/* Cinematic 3-Plane Depth of Field (Statis, tidak dianimasikan per frame) */
+.jawa-dof-bg {
+  filter: blur(2.5px);
+}
+
+.jawa-dof-fg {
+  filter: blur(1.8px);
+}
+
 .jawa-animate-float {
   animation: jawa-float 7s ease-in-out infinite;
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import type { CoverData, HeroData } from '@/data/wedding'
 import BatikDividerSvg from '@/assets/ornaments/BatikDividerSvg.vue'
 import GununganSvg from '@/assets/ornaments/GununganSvg.vue'
@@ -19,87 +19,77 @@ const props = defineProps<{
 }>()
 
 const heroRef = ref<HTMLElement | null>(null)
-const exitProgress = ref(0)
-const reducedMotion = ref(false)
 let rafId: number | null = null
+let currentP = 0
+let targetP = 0
+let reducedMotion = false
 
-const updateScroll = () => {
-  if (!heroRef.value) {
+const applyVars = (el: HTMLElement, p: number) => {
+  // Background plane (paling lambat)
+  const bgX = p * 72
+  const bgY = -p * 14
+  const bgOp = Math.max(0, 1 - p * 0.95)
+  // Foreground plane (paling cepat menggeser keluar ke kiri-kanan)
+  const fgX = p * 175
+  const fgY = -p * 28
+  const fgOp = Math.max(0, 1 - p * 1.2)
+
+  el.style.setProperty('--hero-bg-lx', `${(-bgX).toFixed(2)}px`)
+  el.style.setProperty('--hero-bg-rx', `${bgX.toFixed(2)}px`)
+  el.style.setProperty('--hero-bg-y', `${bgY.toFixed(2)}px`)
+  el.style.setProperty('--hero-bg-op', bgOp.toFixed(3))
+
+  el.style.setProperty('--hero-fg-lx', `${(-fgX).toFixed(2)}px`)
+  el.style.setProperty('--hero-fg-rx', `${fgX.toFixed(2)}px`)
+  el.style.setProperty('--hero-fg-y', `${fgY.toFixed(2)}px`)
+  el.style.setProperty('--hero-fg-op', fgOp.toFixed(3))
+}
+
+const tick = () => {
+  const el = heroRef.value
+  if (!el) {
     rafId = null
     return
   }
-  const rect = heroRef.value.getBoundingClientRect()
-  const height = Math.max(1, rect.height)
-  // 0 saat di puncak Hero, menuju 1 saat Hero discroll keluar ke atas
-  const raw = -rect.top / (height * 0.78)
-  exitProgress.value = Math.min(1.25, Math.max(0, raw))
-  rafId = null
+  currentP += (targetP - currentP) * 0.08
+  if (Math.abs(targetP - currentP) < 0.0005) {
+    currentP = targetP
+    applyVars(el, currentP)
+    rafId = null
+    return
+  }
+  applyVars(el, currentP)
+  rafId = window.requestAnimationFrame(tick)
 }
 
 const onScroll = () => {
-  if (reducedMotion.value || rafId !== null) return
-  rafId = window.requestAnimationFrame(updateScroll)
+  if (reducedMotion || !heroRef.value) return
+  const rect = heroRef.value.getBoundingClientRect()
+  const height = Math.max(1, rect.height)
+  targetP = Math.min(1.25, Math.max(0, -rect.top / (height * 0.78)))
+  if (rafId === null) {
+    rafId = window.requestAnimationFrame(tick)
+  }
 }
 
 onMounted(() => {
   if (typeof window === 'undefined') return
-  reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (!reducedMotion.value) {
-    updateScroll()
+  reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (heroRef.value) {
+    applyVars(heroRef.value, 0)
+  }
+  if (!reducedMotion) {
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
   }
 })
 
 onUnmounted(() => {
   if (typeof window === 'undefined') return
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
   if (rafId !== null) {
     window.cancelAnimationFrame(rafId)
-  }
-})
-
-// Parallax menggeser menghilang ke kiri (negatif) dan kanan (positif) saat scroll turun
-const leftExitStyle = computed(() => {
-  if (reducedMotion.value || exitProgress.value <= 0) return {}
-  const x = -(exitProgress.value * 145)
-  const y = -(exitProgress.value * 24)
-  const opacity = Math.max(0, 1 - exitProgress.value * 1.15)
-  return {
-    transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`,
-    opacity: opacity.toFixed(2),
-  }
-})
-
-const leftBackExitStyle = computed(() => {
-  if (reducedMotion.value || exitProgress.value <= 0) return {}
-  const x = -(exitProgress.value * 95)
-  const y = -(exitProgress.value * 16)
-  const opacity = Math.max(0, 1 - exitProgress.value * 1.05)
-  return {
-    transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`,
-    opacity: opacity.toFixed(2),
-  }
-})
-
-const rightExitStyle = computed(() => {
-  if (reducedMotion.value || exitProgress.value <= 0) return {}
-  const x = exitProgress.value * 145
-  const y = -(exitProgress.value * 24)
-  const opacity = Math.max(0, 1 - exitProgress.value * 1.15)
-  return {
-    transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`,
-    opacity: opacity.toFixed(2),
-  }
-})
-
-const rightBackExitStyle = computed(() => {
-  if (reducedMotion.value || exitProgress.value <= 0) return {}
-  const x = exitProgress.value * 95
-  const y = -(exitProgress.value * 16)
-  const opacity = Math.max(0, 1 - exitProgress.value * 1.05)
-  return {
-    transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`,
-    opacity: opacity.toFixed(2),
   }
 })
 </script>
@@ -122,122 +112,111 @@ const rightBackExitStyle = computed(() => {
       aria-hidden="true"
     >
       <div
-        class="jawa-animate-butterfly absolute top-[20%] left-0"
+        class="jawa-animate-butterfly absolute top-[20%] left-0 will-change-[transform,opacity]"
         style="--bf-duration: 18s; --bf-delay: 0.6s"
       >
-        <GoldButterflySvg class-name="w-7 h-7 sm:w-8 sm:h-8 drop-shadow-[0_0_8px_rgba(235,209,164,0.8)]" />
+        <GoldButterflySvg class-name="w-7 h-7 sm:w-8 sm:h-8" />
       </div>
       <div
-        class="jawa-animate-butterfly absolute top-[62%] left-0"
+        class="jawa-animate-butterfly absolute top-[62%] left-0 will-change-[transform,opacity]"
         style="--bf-duration: 22s; --bf-delay: 6.5s"
       >
-        <GoldButterflySvg class-name="w-6 h-6 sm:w-7 sm:h-7 opacity-85 drop-shadow-[0_0_8px_rgba(235,209,164,0.7)]" />
+        <GoldButterflySvg class-name="w-6 h-6 sm:w-7 sm:h-7 opacity-85" />
       </div>
     </div>
 
     <!-- =======================================================
-         TUMPUKAN KIRI (Wayang + Bunga Pink Salem & Ranting Emas)
-         Muncul slow-motion -> Menggeser menghilang ke KIRI saat scroll
+         BACKGROUND PLANE (DoF Jauh: blur 2.5px, skala kecil, parallax lambat)
          ======================================================= -->
     <div
-      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/2 will-change-transform"
-      :style="leftBackExitStyle"
+      class="jawa-dof-bg pointer-events-none absolute inset-y-0 left-0 z-10 w-1/2 will-change-[transform,opacity]"
+      style="transform: translate3d(var(--hero-bg-lx, 0px), var(--hero-bg-y, 0px), 0); opacity: var(--hero-bg-op, 1)"
       aria-hidden="true"
     >
-      <!-- Wayang Jawa Kiri -->
       <div
-        class="absolute -left-6 bottom-10 transition-all duration-[1300ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:left-2 lg:left-10"
-        :class="props.heroReady ? 'translate-x-0 opacity-90' : '-translate-x-28 opacity-0'"
+        class="absolute -left-6 bottom-12 scale-90 transition-all duration-[1300ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:left-2 lg:left-10"
+        :class="props.heroReady ? 'translate-x-0 opacity-75' : '-translate-x-24 opacity-0'"
       >
         <WayangSiluetSvg
           side="left"
-          class-name="jawa-animate-wayang-left w-32 h-52 sm:w-44 sm:h-72 lg:w-56 lg:h-88 text-[#D4B078] drop-shadow-[0_0_16px_rgba(235,209,164,0.3)]"
+          class-name="jawa-animate-wayang-left w-32 h-52 sm:w-44 sm:h-72 lg:w-52 lg:h-84"
         />
       </div>
 
-      <!-- Ranting & Bunga Kiri Atas -->
       <div
-        class="absolute -top-6 -left-8 rotate-90 transition-all duration-[1250ms] delay-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:left-0"
-        :class="props.heroReady ? 'translate-y-0 opacity-90' : '-translate-y-20 opacity-0'"
+        class="absolute -top-6 -left-8 rotate-90 scale-90 transition-all duration-[1250ms] delay-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:left-0"
+        :class="props.heroReady ? 'translate-y-0 opacity-75' : '-translate-y-20 opacity-0'"
       >
-        <JawaFloralClusterSvg side="left" class-name="jawa-animate-floral w-36 h-36 sm:w-48 sm:h-48" />
+        <JawaFloralClusterSvg side="left" class-name="jawa-animate-floral w-36 h-36 sm:w-44 sm:h-44" />
       </div>
     </div>
 
     <div
-      class="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/2 will-change-transform"
-      :style="leftExitStyle"
+      class="jawa-dof-bg pointer-events-none absolute inset-y-0 right-0 z-10 w-1/2 will-change-[transform,opacity]"
+      style="transform: translate3d(var(--hero-bg-rx, 0px), var(--hero-bg-y, 0px), 0); opacity: var(--hero-bg-op, 1)"
       aria-hidden="true"
     >
-      <!-- Tumpukan Bunga Kiri Bawah -->
       <div
-        class="absolute -bottom-8 -left-8 transition-all duration-[1200ms] delay-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:left-0"
-        :class="props.heroReady ? 'translate-x-0 translate-y-0 opacity-100' : '-translate-x-24 translate-y-16 opacity-0'"
-      >
-        <JawaFloralClusterSvg side="left" class-name="jawa-animate-floral w-48 h-48 sm:w-64 sm:h-64 drop-shadow-xl" />
-      </div>
-    </div>
-
-    <!-- =======================================================
-         TUMPUKAN KANAN (Wayang + Bunga Pink Salem & Ranting Emas)
-         Muncul slow-motion -> Menggeser menghilang ke KANAN saat scroll
-         ======================================================= -->
-    <div
-      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-1/2 will-change-transform"
-      :style="rightBackExitStyle"
-      aria-hidden="true"
-    >
-      <!-- Wayang Jawa Kanan -->
-      <div
-        class="absolute -right-6 bottom-10 transition-all duration-[1300ms] delay-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:right-2 lg:right-10"
-        :class="props.heroReady ? 'translate-x-0 opacity-90' : 'translate-x-28 opacity-0'"
+        class="absolute -right-6 bottom-12 scale-90 transition-all duration-[1300ms] delay-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:right-2 lg:right-10"
+        :class="props.heroReady ? 'translate-x-0 opacity-75' : 'translate-x-24 opacity-0'"
       >
         <WayangSiluetSvg
           side="right"
-          class-name="jawa-animate-wayang-right w-32 h-52 sm:w-44 sm:h-72 lg:w-56 lg:h-88 text-[#D4B078] drop-shadow-[0_0_16px_rgba(235,209,164,0.3)]"
+          class-name="jawa-animate-wayang-right w-32 h-52 sm:w-44 sm:h-72 lg:w-52 lg:h-84"
         />
       </div>
 
-      <!-- Ranting & Bunga Kanan Atas -->
       <div
-        class="absolute -top-6 -right-8 -rotate-90 transition-all duration-[1250ms] delay-600 ease-[cubic-bezier(0.22,1,0.36,1)] sm:right-0"
-        :class="props.heroReady ? 'translate-y-0 opacity-90' : '-translate-y-20 opacity-0'"
+        class="absolute -top-6 -right-8 -rotate-90 scale-90 transition-all duration-[1250ms] delay-600 ease-[cubic-bezier(0.22,1,0.36,1)] sm:right-0"
+        :class="props.heroReady ? 'translate-y-0 opacity-75' : '-translate-y-20 opacity-0'"
       >
-        <JawaFloralClusterSvg side="right" class-name="jawa-animate-floral w-36 h-36 sm:w-48 sm:h-48" />
-      </div>
-    </div>
-
-    <div
-      class="pointer-events-none absolute inset-y-0 right-0 z-20 w-1/2 will-change-transform"
-      :style="rightExitStyle"
-      aria-hidden="true"
-    >
-      <!-- Tumpukan Bunga Kanan Bawah -->
-      <div
-        class="absolute -bottom-8 -right-8 transition-all duration-[1200ms] delay-450 ease-[cubic-bezier(0.22,1,0.36,1)] sm:right-0"
-        :class="props.heroReady ? 'translate-x-0 translate-y-0 opacity-100' : 'translate-x-24 translate-y-16 opacity-0'"
-      >
-        <JawaFloralClusterSvg side="right" class-name="jawa-animate-floral w-48 h-48 sm:w-64 sm:h-64 drop-shadow-xl" />
+        <JawaFloralClusterSvg side="right" class-name="jawa-animate-floral w-36 h-36 sm:w-44 sm:h-44" />
       </div>
     </div>
 
     <!-- =======================================================
-         MEDALION OVAL BERGARIS EMAS CHAMPAGNE DI TENGAH
-         Mekar halus dari tengah setelah portal Gunungan terbuka
+         FOREGROUND PLANE (DoF Bokeh Depan: blur 1.8px, skala besar, parallax cepat)
          ======================================================= -->
     <div
-      class="relative z-30 mx-auto w-full max-w-md transition-all duration-[1200ms] delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:max-w-lg"
+      class="jawa-dof-fg pointer-events-none absolute inset-y-0 left-0 z-20 w-1/2 will-change-[transform,opacity]"
+      style="transform: translate3d(var(--hero-fg-lx, 0px), var(--hero-fg-y, 0px), 0); opacity: var(--hero-fg-op, 1)"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute -bottom-10 -left-10 scale-105 transition-all duration-[1200ms] delay-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:left-0"
+        :class="props.heroReady ? 'translate-x-0 translate-y-0 opacity-95' : '-translate-x-24 translate-y-16 opacity-0'"
+      >
+        <JawaFloralClusterSvg side="left" class-name="jawa-animate-floral w-52 h-52 sm:w-68 sm:h-68" />
+      </div>
+    </div>
+
+    <div
+      class="jawa-dof-fg pointer-events-none absolute inset-y-0 right-0 z-20 w-1/2 will-change-[transform,opacity]"
+      style="transform: translate3d(var(--hero-fg-rx, 0px), var(--hero-fg-y, 0px), 0); opacity: var(--hero-fg-op, 1)"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute -bottom-10 -right-10 scale-105 transition-all duration-[1200ms] delay-450 ease-[cubic-bezier(0.22,1,0.36,1)] sm:right-0"
+        :class="props.heroReady ? 'translate-x-0 translate-y-0 opacity-95' : 'translate-x-24 translate-y-16 opacity-0'"
+      >
+        <JawaFloralClusterSvg side="right" class-name="jawa-animate-floral w-52 h-52 sm:w-68 sm:h-68" />
+      </div>
+    </div>
+
+    <!-- =======================================================
+         MIDGROUND / SUBJECT PLANE (Tajam blur(0), fokus utama)
+         ======================================================= -->
+    <div
+      class="relative z-30 mx-auto w-full max-w-md transition-all duration-[1200ms] delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] sm:max-w-lg"
       :class="props.heroReady ? 'scale-100 opacity-100' : 'scale-85 opacity-0'"
     >
       <div
         class="relative flex flex-col items-center rounded-[12rem] border-2 border-[#D4B078]/75 bg-gradient-to-b from-[#420C1B]/95 via-[#5C1528]/92 to-[#290710]/96 px-6 py-10 text-center shadow-[0_24px_60px_-14px_rgba(15,2,6,0.8)] backdrop-blur-xs sm:px-10 sm:py-12"
       >
-        <!-- Garis Emas Dalam Medallion -->
         <div
           class="pointer-events-none absolute inset-2.5 rounded-[11.2rem] border border-[#EBD1A4]/40"
         />
 
-        <!-- Foto Oval Kecil Mempelai di Puncak Medallion -->
         <div
           class="mb-3 h-24 w-24 overflow-hidden rounded-full border-2 border-[#D4B078]/85 bg-[#290710] p-0.5 shadow-lg sm:h-28 sm:w-28"
         >
@@ -248,7 +227,7 @@ const rightBackExitStyle = computed(() => {
           />
         </div>
 
-        <GununganSvg class-name="mb-1.5 w-8 h-12 text-[#D4B078]" />
+        <GununganSvg tone="gold" class-name="mb-1.5 w-8 h-12" />
 
         <p class="jawa-font-regal text-[11px] font-semibold tracking-[0.28em] text-[#F3CFC9] uppercase">
           {{ hero.tagline }}

@@ -83,15 +83,10 @@ const uid = useId()
         <stop offset="48%" stop-color="#8E1B2B" />
         <stop offset="100%" stop-color="#3B0816" />
       </linearGradient>
-
-      <!-- Soft Depth Shadow antar layer -->
-      <filter :id="`softShadow-${uid}`" x="-15%" y="-15%" width="130%" height="130%">
-        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#290710" flood-opacity="0.28" />
-      </filter>
     </defs>
 
     <!-- LAYER 1: Ranting & Dedaunan Rimbun Belakang -->
-    <g :filter="`url(#softShadow-${uid})`">
+    <g>
       <path
         d="M14 238C50 184 96 142 164 102"
         :stroke="`url(#stemGold-${uid})`"
@@ -146,7 +141,7 @@ const uid = useId()
 
     <template v-if="variant === 'full'">
       <!-- LAYER 2: Kuncup Burgundy-Marun Organik -->
-      <g :filter="`url(#softShadow-${uid})`">
+      <g>
         <g transform="translate(174 124) rotate(28)">
           <path d="M0 -18C12 -10 14 8 0 18C-14 8 -12 -10 0 -18Z" :fill="`url(#budMaroon-${uid})`" />
           <path d="M-8 10C-3 18 3 18 8 10C4 14 -4 14 -8 10Z" :fill="`url(#leafGold-${uid})`" />
@@ -158,7 +153,7 @@ const uid = useId()
       </g>
 
       <!-- LAYER 3: Mawar Pink Salem Utama (5 Lapis Kelopak 3D) -->
-      <g transform="translate(86 168)" :filter="`url(#softShadow-${uid})`">
+      <g transform="translate(86 168)">
         <!-- Lapis 1: Kelopak Luar -->
         <ellipse cx="-20" cy="-14" rx="22" ry="18" transform="rotate(-28 -20 -14)" :fill="`url(#roseOuter-${uid})`" />
         <ellipse cx="20" cy="-12" rx="22" ry="18" transform="rotate(26 20 -12)" :fill="`url(#roseOuter-${uid})`" />
@@ -185,7 +180,7 @@ const uid = useId()
       </g>
 
       <!-- LAYER 4: Mawar Pink Salem Sekunder (4 Lapis) -->
-      <g transform="translate(148 138) scale(0.76)" :filter="`url(#softShadow-${uid})`">
+      <g transform="translate(148 138) scale(0.76)">
         <ellipse cx="-18" cy="-10" rx="20" ry="16" transform="rotate(-24 -18 -10)" :fill="`url(#roseOuter-${uid})`" />
         <ellipse cx="18" cy="-10" rx="20" ry="16" transform="rotate(24 18 -10)" :fill="`url(#roseOuter-${uid})`" />
         <ellipse cx="0" cy="18" rx="20" ry="16" :fill="`url(#roseOuter-${uid})`" />
@@ -197,7 +192,7 @@ const uid = useId()
       </g>
 
       <!-- LAYER 5: Anggrek / Melati Champagne-Krem Berlapis -->
-      <g transform="translate(106 102)" :filter="`url(#softShadow-${uid})`">
+      <g transform="translate(106 102)">
         <ellipse cx="0" cy="-16" rx="8.5" ry="15" :fill="`url(#jasminePetal-${uid})`" />
         <ellipse cx="15" cy="-4" rx="15" ry="8.5" transform="rotate(-14 15 -4)" :fill="`url(#jasminePetal-${uid})`" />
         <ellipse cx="10" cy="13" rx="8.5" ry="14" transform="rotate(-36 10 13)" :fill="`url(#jasminePetal-${uid})`" />
@@ -207,7 +202,7 @@ const uid = useId()
         <circle cx="-1.5" cy="-1.5" r="2" fill="#FFFDF7" />
       </g>
 
-      <g transform="translate(154 196) scale(0.84)" :filter="`url(#softShadow-${uid})`">
+      <g transform="translate(154 196) scale(0.84)">
         <ellipse cx="0" cy="-15" rx="8" ry="14" :fill="`url(#jasminePetal-${uid})`" />
         <ellipse cx="14" cy="-3" rx="14" ry="8" transform="rotate(-14 14 -3)" :fill="`url(#jasminePetal-${uid})`" />
         <ellipse cx="9" cy="12" rx="8" ry="13" transform="rotate(-36 9 12)" :fill="`url(#jasminePetal-${uid})`" />
