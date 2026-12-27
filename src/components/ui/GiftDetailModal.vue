@@ -63,25 +63,30 @@ onUnmounted(() => {
 
 <template>
   <Teleport to="body">
-    <Transition name="jawa-modal">
+    <Transition name="jawa-sheet">
       <div
         v-if="open"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-[#290710]/80 p-4 backdrop-blur-xs"
+        class="fixed inset-0 z-50 flex items-end justify-center bg-[#290710]/75 backdrop-blur-xs sm:p-4"
         role="dialog"
         aria-modal="true"
         aria-labelledby="gift-modal-title"
         @click.self="$emit('close')"
       >
         <div
-          class="jawa-card relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl p-6 sm:p-7"
+          class="jawa-sheet-panel jawa-card relative max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-t-3xl px-6 pt-3 pb-7 sm:rounded-3xl sm:px-7"
         >
+          <!-- Drag / Handle Bar -->
+          <div class="mb-4 flex justify-center">
+            <span class="h-1.5 w-12 rounded-full bg-[#B98F54]/50" aria-hidden="true" />
+          </div>
+
           <CornerFrameSvg
             position="top-left"
-            class-name="pointer-events-none absolute top-2 left-2 w-7 h-7 text-[#B98F54]/60"
+            class-name="pointer-events-none absolute top-3 left-3 w-7 h-7 text-[#B98F54]/55"
           />
           <CornerFrameSvg
-            position="bottom-right"
-            class-name="pointer-events-none absolute bottom-2 right-2 w-7 h-7 text-[#B98F54]/60"
+            position="top-right"
+            class-name="pointer-events-none absolute top-3 right-3 w-7 h-7 text-[#B98F54]/55"
           />
 
           <div class="flex items-start justify-between gap-4 border-b border-[#B98F54]/30 pb-4">
@@ -96,7 +101,7 @@ onUnmounted(() => {
             <button
               type="button"
               class="rounded-full p-2 text-[#5D303A] transition hover:bg-[#FBE9E6] hover:text-[#420C1B] cursor-pointer"
-              aria-label="Tutup modal kado"
+              aria-label="Tutup panel kado"
               @click="$emit('close')"
             >
               <X class="h-5 w-5" />

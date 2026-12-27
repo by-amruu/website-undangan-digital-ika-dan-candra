@@ -170,7 +170,24 @@ const formatDate = (iso: string) => {
               {{ error }}
             </p>
 
-            <ul v-if="wishes.length > 0" class="mt-4 space-y-3">
+            <!-- Skeleton Shimmer Cards saat loading -->
+            <div v-if="loading" class="mt-4 space-y-3" aria-hidden="true">
+              <div
+                v-for="n in 3"
+                :key="`wish-skel-${n}`"
+                class="rounded-xl border border-[#B98F54]/25 bg-[#FCF8F2] p-4"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <div class="jawa-skeleton h-4 w-36 rounded-md" />
+                  <div class="jawa-skeleton h-5 w-16 rounded-full" />
+                </div>
+                <div class="jawa-skeleton mt-3 h-3.5 w-full rounded-md" />
+                <div class="jawa-skeleton mt-2 h-3.5 w-4/5 rounded-md" />
+                <div class="jawa-skeleton mt-3 h-2.5 w-24 rounded-md" />
+              </div>
+            </div>
+
+            <ul v-else-if="wishes.length > 0" class="mt-4 space-y-3">
               <li
                 v-for="item in wishes"
                 :key="item.id"

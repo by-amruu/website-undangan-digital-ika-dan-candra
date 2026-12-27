@@ -100,9 +100,13 @@ onUnmounted(() => {
     ref="heroRef"
     class="jawa-batik-dark relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-16 sm:py-20"
   >
-    <!-- Glow Champagne-Burgundy di Tengah Panggung -->
+    <!-- Glow Champagne-Burgundy & Dynamic Lens Flare di Tengah Panggung -->
     <div
       class="jawa-animate-kelir pointer-events-none absolute top-1/2 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#EBD1A4]/24 via-[#8E1B2B]/20 to-transparent blur-2xl"
+    />
+    <div
+      class="jawa-flare-sweep pointer-events-none absolute -top-24 left-1/2 h-[26rem] w-[40rem] -translate-x-1/2 rounded-full bg-radial from-[#FFF3D4]/28 via-[#EBD1A4]/12 to-transparent blur-3xl"
+      aria-hidden="true"
     />
 
     <!-- Aksen Kupu-kupu Emas Melintas Lembut -->
@@ -233,10 +237,16 @@ onUnmounted(() => {
           {{ hero.tagline }}
         </p>
 
-        <h2 class="jawa-font-display mt-1.5 text-4xl font-semibold text-[#FCF8F2] sm:text-5xl">
-          {{ cover.brideNickname }}
-          <span class="jawa-font-script mx-1 text-3xl text-[#E8A69E] sm:text-4xl">&amp;</span>
-          {{ cover.groomNickname }}
+        <h2
+          v-if="cover.brideNickname?.trim() || cover.groomNickname?.trim()"
+          class="jawa-font-display mt-1.5 text-4xl font-semibold text-[#FCF8F2] sm:text-5xl"
+        >
+          <span v-if="cover.brideNickname?.trim()">{{ cover.brideNickname.trim() }}</span>
+          <span
+            v-if="cover.brideNickname?.trim() && cover.groomNickname?.trim()"
+            class="jawa-font-script mx-1.5 text-3xl text-[#E8A69E] sm:text-4xl"
+          >&amp;</span>
+          <span v-if="cover.groomNickname?.trim()">{{ cover.groomNickname.trim() }}</span>
         </h2>
 
         <p class="mt-1.5 text-xs font-medium tracking-[0.18em] text-[#F7EFE2] uppercase sm:text-sm">

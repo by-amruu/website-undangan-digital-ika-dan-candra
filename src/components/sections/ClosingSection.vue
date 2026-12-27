@@ -34,8 +34,11 @@ defineProps<{
         {{ closing.happyFamilyLabel }}
       </p>
 
-      <h2 class="jawa-font-display mt-2 text-4xl font-semibold text-[#FCF8F2] sm:text-5xl">
-        {{ closing.coupleDisplayName }}
+      <h2
+        v-if="closing.coupleDisplayName?.trim()"
+        class="jawa-font-display mt-2 text-4xl font-semibold text-[#FCF8F2] sm:text-5xl"
+      >
+        {{ closing.coupleDisplayName.trim() }}
       </h2>
 
       <div class="mt-3 flex justify-center text-[#D4B078]">

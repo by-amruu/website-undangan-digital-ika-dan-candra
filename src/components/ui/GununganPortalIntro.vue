@@ -59,9 +59,12 @@ onUnmounted(() => {
     :class="phase === 'zooming' ? 'opacity-0 pointer-events-none' : 'opacity-100'"
     aria-hidden="true"
   >
-    <!-- Cahaya Hangat Champagne & Vignette -->
+    <!-- Cahaya Hangat Champagne, Vignette & Dynamic Light Flare -->
     <div
       class="pointer-events-none absolute inset-0 bg-radial from-[#FCF8F2]/75 via-[#F7EFE2]/45 to-[#DEC7A6]/60"
+    />
+    <div
+      class="jawa-flare-sweep pointer-events-none absolute -top-24 left-1/2 h-[28rem] w-[42rem] -translate-x-1/2 rounded-full bg-radial from-[#FFF5DE]/60 via-[#EBD1A4]/25 to-transparent blur-3xl"
     />
 
     <!-- Seluruh Panggung Gunungan Portal (Zoom-In melewati layar pada fase 'zooming') -->

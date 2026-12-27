@@ -9,6 +9,11 @@ const props = defineProps<{
 }>()
 
 const activeIndex = ref<number | null>(null)
+const loadedMap = ref<Record<string, boolean>>({})
+
+const markLoaded = (id: string) => {
+  loadedMap.value[id] = true
+}
 
 const activePhoto = computed<GalleryPhotoItem | null>(() => {
   if (activeIndex.value === null) return null
@@ -74,23 +79,29 @@ onUnmounted(() => {
         >
           <button
             type="button"
-            class="relative block w-full overflow-hidden rounded-xl bg-[#EDE0CC] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E1B2B]"
+            class="relative block aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#EDE0CC] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E1B2B]"
             @click="openLightbox(index)"
           >
+            <!-- Skeleton Shimmer Loading -->
+            <div
+              v-if="!loadedMap[photo.id]"
+              class="jawa-skeleton absolute inset-0 rounded-xl"
+              aria-hidden="true"
+            />
             <img
               :src="photo.src"
               :alt="photo.alt"
               loading="lazy"
               decoding="async"
-              class="aspect-[4/5] w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+              class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+              :class="loadedMap[photo.id] ? 'opacity-100' : 'opacity-0'"
+              @load="markLoaded(photo.id)"
+              @error="markLoaded(photo.id)"
             />
             <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#290710]/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#290710]/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           </button>
-          <figcaption class="px-1.5 pt-2.5 pb-1 text-xs leading-relaxed text-[#5D303A]">
-            {{ photo.caption }}
-          </figcaption>
         </figure>
       </div>
     </div>
@@ -136,7 +147,7 @@ onUnmounted(() => {
                 :key="activePhoto.id"
                 :src="activePhoto.src"
                 :alt="activePhoto.alt"
-                class="max-h-[72vh] w-full object-contain"
+                class="max-h-[76vh] w-full object-contain"
               />
 
               <button
@@ -149,10 +160,6 @@ onUnmounted(() => {
                 <ChevronRight class="h-5 w-5" />
               </button>
             </div>
-
-            <p class="px-2 pt-3 pb-1 text-center text-sm text-[#F3CFC9]">
-              {{ activePhoto.caption }}
-            </p>
           </div>
         </div>
       </Transition>

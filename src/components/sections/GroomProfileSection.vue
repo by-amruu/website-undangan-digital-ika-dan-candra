@@ -34,16 +34,23 @@ defineProps<{
             </div>
           </div>
 
-          <h3 class="jawa-font-display mt-6 text-3xl font-semibold text-[#420C1B] sm:text-4xl">
-            {{ groom.fullName }}<span v-if="groom.title">, {{ groom.title }}</span>
+          <h3
+            v-if="groom.fullName?.trim()"
+            class="jawa-font-display mt-6 text-3xl font-semibold text-[#420C1B] sm:text-4xl"
+          >
+            {{ groom.fullName.trim() }}<span v-if="groom.title?.trim()">, {{ groom.title.trim() }}</span>
           </h3>
 
-          <p class="mt-3 text-sm text-[#5D303A]">
-            {{ groom.childOrder }}
-          </p>
-          <p class="mt-1 text-sm font-semibold text-[#2B1016] sm:text-base">
-            {{ groom.fatherName }} &amp; {{ groom.motherName }}
-          </p>
+          <template v-if="groom.fatherName?.trim() || groom.motherName?.trim()">
+            <p v-if="groom.childOrder?.trim()" class="mt-3 text-sm text-[#5D303A]">
+              {{ groom.childOrder.trim() }}
+            </p>
+            <p class="mt-1 text-sm font-semibold text-[#2B1016] sm:text-base">
+              <span v-if="groom.fatherName?.trim()">{{ groom.fatherName.trim() }}</span>
+              <span v-if="groom.fatherName?.trim() && groom.motherName?.trim()"> &amp; </span>
+              <span v-if="groom.motherName?.trim()">{{ groom.motherName.trim() }}</span>
+            </p>
+          </template>
 
           <a
             :href="groom.instagramUrl"

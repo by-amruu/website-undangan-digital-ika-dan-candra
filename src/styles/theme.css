@@ -30,6 +30,10 @@
   --font-arabic: 'Amiri', 'Times New Roman', serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 .jawa-invitation {
   font-family: var(--font-body);
   color: var(--jawa-ink);
@@ -359,6 +363,63 @@
   filter: blur(1.8px);
 }
 
+/* Efek Pencahayaan Dinamis (Lens Flare Champagne-Gold) */
+@keyframes jawa-flare-sweep {
+  0%,
+  100% {
+    transform: translate3d(-18%, -8%, 0) rotate(-14deg) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(18%, 8%, 0) rotate(-10deg) scale(1.12);
+    opacity: 0.45;
+  }
+}
+
+.jawa-flare-sweep {
+  animation: jawa-flare-sweep 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Skeleton Shimmer Loading */
+@keyframes jawa-skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.jawa-skeleton {
+  background: linear-gradient(
+    105deg,
+    rgba(237, 224, 204, 0.85) 25%,
+    rgba(252, 248, 242, 0.98) 50%,
+    rgba(237, 224, 204, 0.85) 75%
+  );
+  background-size: 200% 100%;
+  animation: jawa-skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Transisi Bottom Sheet */
+.jawa-sheet-enter-active,
+.jawa-sheet-leave-active {
+  transition: opacity 0.32s ease;
+}
+.jawa-sheet-enter-active .jawa-sheet-panel,
+.jawa-sheet-leave-active .jawa-sheet-panel {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jawa-sheet-enter-from,
+.jawa-sheet-leave-to {
+  opacity: 0;
+}
+.jawa-sheet-enter-from .jawa-sheet-panel,
+.jawa-sheet-leave-to .jawa-sheet-panel {
+  transform: translate3d(0, 100%, 0);
+}
+
 .jawa-animate-float {
   animation: jawa-float 7s ease-in-out infinite;
 }
@@ -413,6 +474,10 @@
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   .jawa-animate-float,
   .jawa-animate-wayang-left,
   .jawa-animate-wayang-right,
@@ -421,6 +486,8 @@
   .jawa-animate-spin,
   .jawa-animate-butterfly,
   .jawa-animate-floral,
+  .jawa-flare-sweep,
+  .jawa-skeleton,
   .jawa-digit-pop {
     animation: none !important;
   }
