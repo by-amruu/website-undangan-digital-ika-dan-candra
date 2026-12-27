@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import '@/styles/theme.css'
 import { weddingData } from '@/data/wedding'
 import { useGuestName } from '@/composables/useGuestName'
@@ -11,6 +11,7 @@ import { useCalendar } from '@/composables/useCalendar'
 import ScrollProgressBar from '@/components/ui/ScrollProgressBar.vue'
 import WayangParallaxLayer from '@/components/ui/WayangParallaxLayer.vue'
 import FloatingAudioControl from '@/components/ui/FloatingAudioControl.vue'
+import GununganPortalIntro from '@/components/ui/GununganPortalIntro.vue'
 
 import CoverSection from '@/components/sections/CoverSection.vue'
 import HeroCountdownSection from '@/components/sections/HeroCountdownSection.vue'
@@ -25,8 +26,9 @@ import WeddingWishesSection from '@/components/sections/WeddingWishesSection.vue
 import WeddingGiftSection from '@/components/sections/WeddingGiftSection.vue'
 import ClosingSection from '@/components/sections/ClosingSection.vue'
 
-const isOpened = ref(false)
-const coverMounted = ref(true)
+const stage = ref<'cover' | 'portal' | 'opened'>('cover')
+const heroReady = ref(false)
+const isOpened = computed(() => stage.value === 'opened')
 let revealObserver: IntersectionObserver | null = null
 
 const { guestName, hasCustomGuest } = useGuestName()
@@ -78,17 +80,22 @@ watch(isOpened, async (opened) => {
   }
 })
 
-const handleOpenStart = async () => {
-  isOpened.value = true
+const handleCoverOpen = async () => {
+  stage.value = 'portal'
   await audio.play()
 }
 
-const handleOpenComplete = () => {
-  coverMounted.value = false
+const handlePortalHeroReveal = () => {
+  heroReady.value = true
+}
+
+const handlePortalComplete = () => {
+  stage.value = 'opened'
+  heroReady.value = true
 }
 
 onMounted(() => {
-  syncScrollLock(!isOpened.value)
+  syncScrollLock(true)
   void wishes.fetchApprovedWishes(1)
 })
 
@@ -103,21 +110,27 @@ onUnmounted(() => {
     <!-- Scroll Progress Bar Tipis Champagne-Gold -->
     <ScrollProgressBar :active="isOpened" />
 
-    <!-- 1) Cover Lock dengan Slowmotion-Parallax & Curtain/Gunungan Split -->
+    <!-- 1) Cover Lock (Layar penuh foto mempelai sampai tombol Buka Undangan diklik) -->
     <CoverSection
-      v-if="coverMounted"
+      v-if="stage === 'cover'"
       :cover="weddingData.cover"
       :guest-name="guestName"
-      @open-start="handleOpenStart"
-      @open-complete="handleOpenComplete"
+      @open="handleCoverOpen"
     />
 
-    <!-- Layer Animasi Parallax Adat Jawa (Wayang & Gunungan Bergantian) -->
+    <!-- 2) Sequence Intro Gunungan Portal 3D Berlapis (±3.6 detik slow-motion) -->
+    <GununganPortalIntro
+      v-if="stage === 'portal'"
+      @hero-reveal="handlePortalHeroReveal"
+      @complete="handlePortalComplete"
+    />
+
+    <!-- Layer Animasi Parallax Adat Jawa (Wayang & Bunga menggeser keluar kiri-kanan) -->
     <WayangParallaxLayer :active="isOpened" />
 
     <!-- Konten Utama 11 Bagian Setelah Cover -->
     <main :aria-hidden="!isOpened">
-      <!-- 2) Hero & Countdown -->
+      <!-- 2) Hero & Countdown Slow-Motion Stacking -->
       <HeroCountdownSection
         :cover="weddingData.cover"
         :hero="weddingData.hero"
@@ -126,6 +139,7 @@ onUnmounted(() => {
         :minutes="countdown.minutes.value"
         :seconds="countdown.seconds.value"
         :status-label="countdown.statusLabel.value"
+        :hero-ready="heroReady"
       />
 
       <!-- 3) Foto Pre-Wedding + We Found Love + QS Ar-Rum: 21 -->
@@ -177,7 +191,7 @@ onUnmounted(() => {
 
     <!-- Kontrol Audio Melayang -->
     <FloatingAudioControl
-      v-if="isOpened"
+      v-if="stage !== 'cover'"
       :is-playing="audio.isPlaying.value"
       :is-muted="audio.isMuted.value"
       :has-error="audio.hasError.value"

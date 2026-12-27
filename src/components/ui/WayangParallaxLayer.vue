@@ -1,18 +1,20 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import GununganSvg from '@/assets/ornaments/GununganSvg.vue'
 import WayangSiluetSvg from '@/assets/ornaments/WayangSiluetSvg.vue'
+import JawaFloralClusterSvg from '@/assets/ornaments/JawaFloralClusterSvg.vue'
 
 const props = defineProps<{
   active: boolean
 }>()
 
 const scrollY = ref(0)
+const viewportH = ref(800)
 const reducedMotion = ref(false)
 let rafId: number | null = null
 
 const updateScroll = () => {
   scrollY.value = window.scrollY || 0
+  viewportH.value = window.innerHeight || 800
   rafId = null
 }
 
@@ -23,69 +25,77 @@ const onScroll = () => {
 
 onMounted(() => {
   if (typeof window === 'undefined') return
-  const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-  reducedMotion.value = mq.matches
+  reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!reducedMotion.value) {
     updateScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
   }
 })
 
 onUnmounted(() => {
   if (typeof window === 'undefined') return
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
   if (rafId !== null) {
     window.cancelAnimationFrame(rafId)
   }
 })
 
-// Fase scroll slow-motion untuk pergerakan bergantian kiri/kanan dengan kecepatan berbeda
-const phase = computed(() => scrollY.value / 680)
+// Hanya aktif setelah melewati area Hero agar tidak bertumpuk dengan Hero
+const afterHeroFactor = computed(() => {
+  const start = viewportH.value * 0.55
+  const range = viewportH.value * 0.35
+  return Math.min(1, Math.max(0, (scrollY.value - start) / range))
+})
+
+// Siklus masuk dari tepi -> berhenti sejenak -> menggeser keluar ke kiri/kanan saat discroll lewat
+const cycle = computed(() => (scrollY.value / 760) * Math.PI)
 
 const leftWayangStyle = computed(() => {
-  if (reducedMotion.value) return { opacity: '0.08' }
-  const wave = Math.sin(phase.value)
-  const translateY = Math.round(wave * 34)
-  const translateX = Math.round(Math.max(0, wave) * 20 - 12)
-  const rotate = (wave * 3.2).toFixed(2)
-  const opacity = 0.06 + Math.max(0, wave) * 0.16
+  if (reducedMotion.value) return { opacity: '0.07' }
+  const wave = Math.sin(cycle.value) // -1..1
+  // Saat wave > 0: masuk ke tepi kiri; saat wave < 0: menggeser menghilang keluar ke kiri (negatif)
+  const translateX = wave >= 0 ? -12 + wave * 16 : -12 + wave * 96
+  const translateY = Math.cos(cycle.value) * 22
+  const opacity = afterHeroFactor.value * Math.max(0, 0.04 + Math.max(0, wave) * 0.16)
   return {
-    transform: `translate3d(${translateX}px, ${translateY}px, 0) rotate(${rotate}deg)`,
+    transform: `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0)`,
     opacity: opacity.toFixed(2),
   }
 })
 
 const rightWayangStyle = computed(() => {
-  if (reducedMotion.value) return { opacity: '0.08' }
-  const wave = Math.sin(phase.value * 0.92 + Math.PI)
-  const translateY = Math.round(wave * 38)
-  const translateX = Math.round(Math.max(0, wave) * -20 + 12)
-  const rotate = (-wave * 3.2).toFixed(2)
-  const opacity = 0.06 + Math.max(0, wave) * 0.16
+  if (reducedMotion.value) return { opacity: '0.07' }
+  const wave = Math.sin(cycle.value + Math.PI)
+  // Saat wave > 0: masuk ke tepi kanan; saat wave < 0: menggeser menghilang keluar ke kanan (positif)
+  const translateX = wave >= 0 ? 12 - wave * 16 : 12 - wave * 96
+  const translateY = Math.cos(cycle.value + Math.PI) * 22
+  const opacity = afterHeroFactor.value * Math.max(0, 0.04 + Math.max(0, wave) * 0.16)
   return {
-    transform: `translate3d(${translateX}px, ${translateY}px, 0) rotate(${rotate}deg)`,
+    transform: `translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0)`,
     opacity: opacity.toFixed(2),
   }
 })
 
-const gununganLeftStyle = computed(() => {
+const leftFloralStyle = computed(() => {
   if (reducedMotion.value) return { opacity: '0.06' }
-  const wave = Math.cos(phase.value * 0.65)
-  const translateY = Math.round(wave * 26)
-  const opacity = 0.05 + ((wave + 1) / 2) * 0.11
+  const wave = Math.sin(cycle.value * 0.85 + 0.8)
+  const translateX = wave >= 0 ? -18 + wave * 20 : -18 + wave * 110
+  const opacity = afterHeroFactor.value * Math.max(0, 0.03 + Math.max(0, wave) * 0.22)
   return {
-    transform: `translate3d(0, ${translateY}px, 0)`,
+    transform: `translate3d(${translateX.toFixed(1)}px, 0, 0)`,
     opacity: opacity.toFixed(2),
   }
 })
 
-const gununganRightStyle = computed(() => {
+const rightFloralStyle = computed(() => {
   if (reducedMotion.value) return { opacity: '0.06' }
-  const wave = Math.cos(phase.value * 0.58 + Math.PI)
-  const translateY = Math.round(wave * 24)
-  const opacity = 0.05 + ((wave + 1) / 2) * 0.1
+  const wave = Math.sin(cycle.value * 0.85 + 0.8 + Math.PI)
+  const translateX = wave >= 0 ? 18 - wave * 20 : 18 - wave * 110
+  const opacity = afterHeroFactor.value * Math.max(0, 0.03 + Math.max(0, wave) * 0.22)
   return {
-    transform: `translate3d(0, ${translateY}px, 0)`,
+    transform: `translate3d(${translateX.toFixed(1)}px, 0, 0)`,
     opacity: opacity.toFixed(2),
   }
 })
@@ -97,36 +107,36 @@ const gununganRightStyle = computed(() => {
     class="pointer-events-none fixed inset-0 z-10 overflow-hidden select-none"
     aria-hidden="true"
   >
-    <!-- Wayang Kiri: timbul bergantian saat scroll dengan goyangan lembut -->
+    <!-- Wayang Kiri: masuk perlahan & menggeser menghilang ke KIRI saat discroll lewat -->
     <div
-      class="jawa-parallax-item fixed -left-5 sm:left-1 top-[24%] text-[#8E1B2B] transition-opacity duration-500 will-change-transform drop-shadow-[0_0_12px_rgba(212,176,120,0.28)]"
+      class="jawa-parallax-item fixed -left-5 sm:left-1 top-[26%] text-[#8E1B2B] will-change-transform"
       :style="leftWayangStyle"
     >
       <WayangSiluetSvg side="left" class-name="w-24 h-36 sm:w-32 sm:h-48 lg:w-40 lg:h-60" />
     </div>
 
-    <!-- Wayang Kanan: fase berlawanan dengan kecepatan parallax berbeda -->
+    <!-- Wayang Kanan: masuk perlahan & menggeser menghilang ke KANAN saat discroll lewat -->
     <div
-      class="jawa-parallax-item fixed -right-5 sm:right-1 top-[48%] text-[#4A1020] transition-opacity duration-500 will-change-transform drop-shadow-[0_0_12px_rgba(212,176,120,0.28)]"
+      class="jawa-parallax-item fixed -right-5 sm:right-1 top-[48%] text-[#420C1B] will-change-transform"
       :style="rightWayangStyle"
     >
       <WayangSiluetSvg side="right" class-name="w-24 h-36 sm:w-32 sm:h-48 lg:w-40 lg:h-60" />
     </div>
 
-    <!-- Gunungan Sudut Bawah Kiri -->
+    <!-- Bunga Jawa Kiri Bawah -->
     <div
-      class="jawa-parallax-item fixed -left-8 bottom-6 text-[#B98F54] transition-opacity duration-500 will-change-transform hidden sm:block"
-      :style="gununganLeftStyle"
+      class="jawa-parallax-item fixed -left-10 bottom-4 will-change-transform hidden sm:block"
+      :style="leftFloralStyle"
     >
-      <GununganSvg class-name="w-28 h-40 lg:w-36 lg:h-52" />
+      <JawaFloralClusterSvg side="left" class-name="w-36 h-36 lg:w-44 lg:h-44" />
     </div>
 
-    <!-- Gunungan Sudut Atas Kanan -->
+    <!-- Bunga Jawa Kanan Bawah -->
     <div
-      class="jawa-parallax-item fixed -right-8 top-16 text-[#B98F54] transition-opacity duration-500 will-change-transform hidden md:block"
-      :style="gununganRightStyle"
+      class="jawa-parallax-item fixed -right-10 bottom-4 will-change-transform hidden sm:block"
+      :style="rightFloralStyle"
     >
-      <GununganSvg class-name="w-24 h-36 lg:w-32 lg:h-46" />
+      <JawaFloralClusterSvg side="right" class-name="w-36 h-36 lg:w-44 lg:h-44" />
     </div>
   </div>
 </template>

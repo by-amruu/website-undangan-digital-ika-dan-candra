@@ -310,6 +310,46 @@
   }
 }
 
+@keyframes jawa-butterfly-glide {
+  0% {
+    transform: translate3d(-12vw, 10px, 0) rotate(-6deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(42vw, -28px, 0) rotate(8deg) scale(1.05);
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(105vw, -8px, 0) rotate(-4deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes jawa-floral-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(1.8deg);
+  }
+}
+
+.jawa-animate-butterfly {
+  animation: jawa-butterfly-glide var(--bf-duration, 16s) ease-in-out infinite;
+  animation-delay: var(--bf-delay, 0s);
+}
+
+.jawa-animate-floral {
+  animation: jawa-floral-sway 7.5s ease-in-out infinite;
+}
+
 .jawa-animate-float {
   animation: jawa-float 7s ease-in-out infinite;
 }
@@ -370,6 +410,8 @@
   .jawa-animate-kelir,
   .jawa-animate-dust,
   .jawa-animate-spin,
+  .jawa-animate-butterfly,
+  .jawa-animate-floral,
   .jawa-digit-pop {
     animation: none !important;
   }
