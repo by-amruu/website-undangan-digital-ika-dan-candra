@@ -25,7 +25,7 @@ defineEmits<{
         />
       </div>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
         <div
           v-for="(event, index) in events"
           :key="event.id"

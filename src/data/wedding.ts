@@ -40,6 +40,7 @@ export interface CoupleProfile {
   motherName: string
   instagramHandle: string
   instagramUrl: string
+  address?: string
   photo: string
   photoAlt: string
 }
@@ -142,9 +143,9 @@ export interface WeddingData {
 export const weddingData: WeddingData = {
   // 1) Cover
   cover: {
-    brideNickname: '',
-    groomNickname: '',
-    eventDateDisplay: 'Minggu, 12 Desember 2027',
+    brideNickname: 'Ika',
+    groomNickname: 'Candra',
+    eventDateDisplay: 'Tanggal Menyusul (Tentatif)',
     defaultGuestFallback: 'Bapak/Ibu/Saudara/i',
     subtitle: 'The Wedding of',
     openButtonLabel: 'Buka Undangan',
@@ -181,93 +182,75 @@ export const weddingData: WeddingData = {
   // 5) Profil Mempelai Wanita
   bride: {
     roleLabel: 'Mempelai Wanita',
-    nickname: '',
-    fullName: '',
-    title: '',
-    childOrder: 'Putri pertama dari',
-    fatherName: '',
-    motherName: '',
-    instagramHandle: '@ika.placeholder',
-    instagramUrl: 'https://instagram.com/ika.placeholder',
+    nickname: 'Ika',
+    fullName: 'Ika Berliana Fauziah',
+    title: 'S. Pd',
+    childOrder: 'Putri dari',
+    fatherName: 'Bapak Supriyadi',
+    motherName: 'Ibu Iswantini',
+    instagramHandle: '@ika_berliana',
+    instagramUrl: 'https://instagram.com/ika_berliana',
+    address: 'Dk. Klapagada RT 002 RW 001, Sruweng, Kecamatan Sruweng, Kabupaten Kebumen',
     photo: '/images/wedding/foto-solo-wanita-1.jpg',
-    photoAlt: 'Foto Mempelai Wanita',
+    photoAlt: 'Foto Mempelai Wanita Ika Berliana Fauziah',
   },
 
   // 6) Profil Mempelai Pria
   groom: {
     roleLabel: 'Mempelai Pria',
-    nickname: '',
-    fullName: '',
-    title: '',
-    childOrder: 'Putra kedua dari',
-    fatherName: '',
-    motherName: '',
-    instagramHandle: '@candra.placeholder',
-    instagramUrl: 'https://instagram.com/candra.placeholder',
+    nickname: 'Candra',
+    fullName: 'Riskha Candra Herjunawa',
+    title: 'S. Sn',
+    childOrder: 'Putra dari',
+    fatherName: 'Bapak Sudarmanto',
+    motherName: 'Ibu Sri Lestari Nurhayati',
+    instagramHandle: '@herjunawa',
+    instagramUrl: 'https://instagram.com/herjunawa',
+    address: 'Dk. Batan RT 004 RW 007, Dlimas, Ceper, Kabupaten Klaten',
     photo: '/images/wedding/foto-solo-laki-1.jpg',
-    photoAlt: 'Foto Mempelai Pria',
+    photoAlt: 'Foto Mempelai Pria Riskha Candra Herjunawa',
   },
 
-  // 7) Save the Date: Akad Nikah, Resepsi, Ngunduh Mantu
+  // 7) Save the Date: Akad Nikah & Resepsi
   events: [
     {
       id: 'akad',
       title: 'Akad Nikah',
-      dayAndDate: 'Minggu, 12 Desember 2027',
-      timeDisplay: '08.00 – 10.00 WIB',
-      venueName: 'Masjid Agung Al-Ikhlas (Placeholder)',
-      address: 'Jl. Melati Indah No. 12, Kecamatan Sukmajaya, Kota Depok, Jawa Barat',
+      dayAndDate: 'Tanggal Menyusul (Tentatif)',
+      timeDisplay: '08.00 – 09.00 WIB',
+      venueName: 'Gedung Candisari',
+      address: 'Kecamatan Karanganyar, Kabupaten Kebumen',
       mapsEmbedUrl:
-        'https://www.google.com/maps?q=-6.4024844,106.7942405&z=15&output=embed',
+        'https://maps.google.com/maps?q=Gedung+Candisari+Karanganyar+Kebumen&t=&z=16&ie=UTF8&iwloc=&output=embed',
       mapsDirectionUrl:
-        'https://www.google.com/maps/dir/?api=1&destination=-6.4024844,106.7942405',
+        'https://www.google.com/maps/search/?api=1&query=Gedung+Candisari+Karanganyar+Kebumen',
       calendar: {
         title: 'Akad Nikah Ika & Candra',
         description:
-          'Akad Nikah Ika Putri Rahayu & Candra Wijaya Pratama. Mohon doa restu Bapak/Ibu/Saudara/i.',
-        location: 'Masjid Agung Al-Ikhlas, Jl. Melati Indah No. 12, Depok',
+          'Akad Nikah Ika Berliana Fauziah, S. Pd & Riskha Candra Herjunawa, S. Sn. Mohon doa restu Bapak/Ibu/Saudara/i.',
+        location: 'Gedung Candisari, Kecamatan Karanganyar, Kabupaten Kebumen',
         startIso: '2027-12-12T08:00:00+07:00',
-        endIso: '2027-12-12T10:00:00+07:00',
+        endIso: '2027-12-12T09:00:00+07:00',
       },
     },
     {
       id: 'resepsi',
-      title: 'Resepsi Pernikahan',
-      dayAndDate: 'Minggu, 12 Desember 2027',
-      timeDisplay: '11.00 – 14.00 WIB',
-      venueName: 'Gedung Serbaguna Harmoni (Placeholder)',
-      address: 'Jl. Mawar Raya No. 45, Kecamatan Beji, Kota Depok, Jawa Barat',
+      title: 'Resepsi',
+      dayAndDate: 'Tanggal Menyusul (Tentatif)',
+      timeDisplay: '10.00 – 14.00 WIB',
+      venueName: 'Gedung Candisari',
+      address: 'Kecamatan Karanganyar, Kabupaten Kebumen',
       mapsEmbedUrl:
-        'https://www.google.com/maps?q=-6.3738282,106.824584&z=15&output=embed',
+        'https://maps.google.com/maps?q=Gedung+Candisari+Karanganyar+Kebumen&t=&z=16&ie=UTF8&iwloc=&output=embed',
       mapsDirectionUrl:
-        'https://www.google.com/maps/dir/?api=1&destination=-6.3738282,106.824584',
+        'https://www.google.com/maps/search/?api=1&query=Gedung+Candisari+Karanganyar+Kebumen',
       calendar: {
         title: 'Resepsi Pernikahan Ika & Candra',
         description:
-          'Resepsi Pernikahan Ika Putri Rahayu & Candra Wijaya Pratama. Kehadiran Anda merupakan kebahagiaan bagi kami.',
-        location: 'Gedung Serbaguna Harmoni, Jl. Mawar Raya No. 45, Depok',
-        startIso: '2027-12-12T11:00:00+07:00',
+          'Resepsi Pernikahan Ika Berliana Fauziah, S. Pd & Riskha Candra Herjunawa, S. Sn. Kehadiran Anda merupakan kebahagiaan bagi kami.',
+        location: 'Gedung Candisari, Kecamatan Karanganyar, Kabupaten Kebumen',
+        startIso: '2027-12-12T10:00:00+07:00',
         endIso: '2027-12-12T14:00:00+07:00',
-      },
-    },
-    {
-      id: 'ngunduh_mantu',
-      title: 'Ngunduh Mantu',
-      dayAndDate: 'Sabtu, 18 Desember 2027',
-      timeDisplay: '10.00 – 14.00 WIB',
-      venueName: 'Kediaman Keluarga Mempelai Pria (Placeholder)',
-      address: 'Jl. Kenanga Asri Blok C No. 8, Kecamatan Cibinong, Kabupaten Bogor, Jawa Barat',
-      mapsEmbedUrl:
-        'https://www.google.com/maps?q=-6.481667,106.854167&z=15&output=embed',
-      mapsDirectionUrl:
-        'https://www.google.com/maps/dir/?api=1&destination=-6.481667,106.854167',
-      calendar: {
-        title: 'Ngunduh Mantu Ika & Candra',
-        description:
-          'Acara Ngunduh Mantu keluarga Candra Wijaya Pratama & Ika Putri Rahayu.',
-        location: 'Jl. Kenanga Asri Blok C No. 8, Cibinong, Bogor',
-        startIso: '2027-12-18T10:00:00+07:00',
-        endIso: '2027-12-18T14:00:00+07:00',
       },
     },
   ],
@@ -414,19 +397,19 @@ export const weddingData: WeddingData = {
         id: 'bank-bride',
         bankName: 'Bank BCA',
         accountNumber: '1234567890',
-        accountHolder: 'Ika Putri Rahayu',
+        accountHolder: 'Ika Berliana Fauziah',
       },
       {
         id: 'bank-groom',
         bankName: 'Bank Mandiri',
         accountNumber: '0987654321098',
-        accountHolder: 'Candra Wijaya Pratama',
+        accountHolder: 'Riskha Candra Herjunawa',
       },
     ],
     shippingAddress: {
-      recipientName: 'Ika Putri Rahayu / Candra Wijaya Pratama',
+      recipientName: 'Ika Berliana Fauziah',
       phone: '0812-0000-0000',
-      address: 'Jl. Melati Indah No. 12, Kecamatan Sukmajaya, Kota Depok, Jawa Barat 16412',
+      address: 'Dk. Klapagada RT 002 RW 001, Sruweng, Kecamatan Sruweng, Kabupaten Kebumen',
       note: 'Mohon konfirmasi melalui WhatsApp apabila mengirimkan kado fisik.',
     },
   },
@@ -434,7 +417,7 @@ export const weddingData: WeddingData = {
   // 12) Closing
   closing: {
     happyFamilyLabel: 'Kami yang Berbahagia',
-    coupleDisplayName: '',
+    coupleDisplayName: 'Ika & Candra',
     thankYouCaption:
       'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.',
     photo: '/images/wedding/foto-penutup.jpg',
@@ -444,6 +427,6 @@ export const weddingData: WeddingData = {
     contactWhatsappUrl: 'https://wa.me/6281200000000',
     creditText: 'Designed with love by : @by.amruu',
     backgroundMusicUrl: '/audio/cover-song-dinda-by-herjunawa.mp3',
-    backgroundMusicTitle: 'Dinda (Cover by Herjunawa)',
+    backgroundMusicTitle: 'Dinda by Riskha Candra Herjunawa',
   },
 }

@@ -52,6 +52,13 @@ defineProps<{
             </p>
           </template>
 
+          <p
+            v-if="groom.address?.trim()"
+            class="mt-2.5 max-w-md text-xs leading-relaxed text-[#5D303A] sm:text-sm"
+          >
+            {{ groom.address.trim() }}
+          </p>
+
           <a
             :href="groom.instagramUrl"
             target="_blank"
