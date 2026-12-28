@@ -29,7 +29,7 @@ defineProps<{
 
         <figure class="mt-7 text-center">
           <blockquote
-            class="jawa-font-display text-lg leading-relaxed text-[#2B1016] italic sm:text-xl"
+            class="jawa-font-display jawa-text-pretty text-[clamp(1.0625rem,3.4vw,1.25rem)] leading-relaxed text-[#2B1016] italic"
           >
             “{{ quote.verseTranslation }}”
           </blockquote>

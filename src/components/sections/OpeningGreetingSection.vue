@@ -17,7 +17,7 @@ defineProps<{
       <p
         dir="rtl"
         lang="ar"
-        class="jawa-font-arabic mt-7 text-3xl leading-loose text-[#420C1B] sm:text-4xl"
+        class="jawa-font-arabic mt-7 text-[clamp(1.625rem,6vw,2.25rem)] leading-loose text-[#420C1B]"
       >
         {{ greeting.bismillahArabic }}
       </p>
@@ -25,7 +25,7 @@ defineProps<{
         {{ greeting.bismillahLatin }}
       </p>
 
-      <p class="mt-5 text-sm leading-relaxed text-[#2B1016] sm:text-base">
+      <p class="jawa-text-pretty mt-5 text-[clamp(0.875rem,2.6vw,1rem)] leading-relaxed text-[#2B1016]">
         {{ greeting.greetingText }}
       </p>
     </div>

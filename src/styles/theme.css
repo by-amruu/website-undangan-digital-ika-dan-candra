@@ -59,6 +59,25 @@ html {
 }
 
 /* =========================================================
+   TIPOGRAFI & WRAPPING TEKS GLOBAL (MOBILE 360px - DESKTOP)
+   ========================================================= */
+
+.jawa-invitation h1,
+.jawa-invitation h2,
+.jawa-invitation h3,
+.jawa-invitation h4,
+.jawa-text-balance {
+  text-wrap: balance;
+}
+
+.jawa-invitation p,
+.jawa-invitation blockquote,
+.jawa-invitation figcaption,
+.jawa-text-pretty {
+  text-wrap: pretty;
+}
+
+/* =========================================================
    POLA BATIK JAWA (KAWUNG & PARANG) - HALUS & MEWAH
    ========================================================= */
 

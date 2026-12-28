@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { CalendarPlus, Clock, Download, MapPin, Navigation } from 'lucide-vue-next'
 import type { EventCalendarData, WeddingEventItem } from '@/data/wedding'
+import { formatIndonesianTypography } from '@/utils/typography'
 import JawaCard from '@/components/ui/JawaCard.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 
@@ -38,20 +39,20 @@ defineEmits<{
               <p class="jawa-font-regal text-[11px] font-semibold tracking-[0.2em] text-[#8E1B2B] uppercase">
                 {{ event.dayAndDate }}
               </p>
-              <h3 class="jawa-font-display mt-1.5 text-2xl font-semibold text-[#420C1B]">
+              <h3 class="jawa-font-display jawa-text-balance mt-1.5 text-[clamp(1.5rem,4.5vw,1.875rem)] leading-tight font-semibold text-[#420C1B]">
                 {{ event.title }}
               </h3>
 
               <div class="mt-4 space-y-2.5 text-sm text-[#2B1016]">
                 <p class="flex items-start gap-2">
                   <Clock class="mt-0.5 h-4 w-4 shrink-0 text-[#8E1B2B]" />
-                  <span>{{ event.timeDisplay }}</span>
+                  <span class="whitespace-nowrap">{{ formatIndonesianTypography(event.timeDisplay) }}</span>
                 </p>
                 <p class="flex items-start gap-2">
                   <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-[#8E1B2B]" />
                   <span>
                     <strong class="block font-semibold text-[#420C1B]">{{ event.venueName }}</strong>
-                    <span class="text-xs leading-relaxed text-[#5D303A]">{{ event.address }}</span>
+                    <span class="jawa-text-pretty block text-xs leading-relaxed text-[#5D303A]">{{ formatIndonesianTypography(event.address) }}</span>
                   </span>
                 </p>
               </div>

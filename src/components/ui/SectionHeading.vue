@@ -26,7 +26,7 @@ withDefaults(
       {{ eyebrow }}
     </p>
     <h2
-      class="jawa-font-display text-3xl font-semibold tracking-tight sm:text-4xl"
+      class="jawa-font-display jawa-text-balance text-[clamp(1.75rem,5.5vw,2.5rem)] leading-tight font-semibold tracking-tight"
       :class="dark ? 'text-[#FCF8F2]' : 'text-[#420C1B]'"
     >
       {{ title }}
@@ -39,7 +39,7 @@ withDefaults(
     </div>
     <p
       v-if="subtitle"
-      class="mt-3 text-sm leading-relaxed sm:text-base"
+      class="jawa-text-pretty mt-3 text-[clamp(0.875rem,2.6vw,1rem)] leading-relaxed"
       :class="dark ? 'text-[#F3CFC9]' : 'text-[#5D303A]'"
     >
       {{ subtitle }}

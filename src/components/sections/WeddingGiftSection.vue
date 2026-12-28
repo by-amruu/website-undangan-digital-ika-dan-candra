@@ -19,7 +19,7 @@ const isModalOpen = ref(false)
       <JawaCard class="text-center">
         <SectionHeading eyebrow="Tanda Kasih" :title="gift.heading" />
 
-        <p class="mt-5 text-sm leading-relaxed text-[#2B1016] sm:text-base">
+        <p class="jawa-text-pretty mt-5 text-[clamp(0.875rem,2.6vw,1rem)] leading-relaxed text-[#2B1016]">
           {{ gift.caption }}
         </p>
 

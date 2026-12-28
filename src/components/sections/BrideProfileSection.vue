@@ -1,12 +1,19 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Instagram } from 'lucide-vue-next'
 import type { CoupleProfile } from '@/data/wedding'
+import { formatIndonesianTypography, splitNameWithTitle } from '@/utils/typography'
 import JawaCard from '@/components/ui/JawaCard.vue'
 import GebyokArchFrameSvg from '@/assets/ornaments/GebyokArchFrameSvg.vue'
 
-defineProps<{
+const props = defineProps<{
   bride: CoupleProfile
 }>()
+
+const nameParts = computed(() => splitNameWithTitle(props.bride.fullName, props.bride.title))
+const fatherDisplay = computed(() => formatIndonesianTypography(props.bride.fatherName))
+const motherDisplay = computed(() => formatIndonesianTypography(props.bride.motherName))
+const addressDisplay = computed(() => formatIndonesianTypography(props.bride.address))
 </script>
 
 <template>
@@ -36,27 +43,27 @@ defineProps<{
 
           <h3
             v-if="bride.fullName?.trim()"
-            class="jawa-font-display mt-6 text-3xl font-semibold text-[#420C1B] sm:text-4xl"
+            class="jawa-font-display jawa-text-balance mt-6 text-[clamp(1.625rem,5.8vw,2.35rem)] leading-[1.2] font-semibold text-[#420C1B]"
           >
-            {{ bride.fullName.trim() }}<span v-if="bride.title?.trim()">, {{ bride.title.trim() }}</span>
+            <template v-if="nameParts.leading">{{ nameParts.leading }} </template><span class="whitespace-nowrap">{{ nameParts.boundTail }}</span>
           </h3>
 
-          <template v-if="bride.fatherName?.trim() || bride.motherName?.trim()">
+          <template v-if="fatherDisplay || motherDisplay">
             <p v-if="bride.childOrder?.trim()" class="mt-3 text-sm text-[#5D303A]">
               {{ bride.childOrder.trim() }}
             </p>
-            <p class="mt-1 text-sm font-semibold text-[#2B1016] sm:text-base">
-              <span v-if="bride.fatherName?.trim()">{{ bride.fatherName.trim() }}</span>
-              <span v-if="bride.fatherName?.trim() && bride.motherName?.trim()"> &amp; </span>
-              <span v-if="bride.motherName?.trim()">{{ bride.motherName.trim() }}</span>
+            <p class="jawa-text-pretty mt-1 text-sm font-semibold text-[#2B1016] sm:text-base">
+              <span v-if="fatherDisplay" class="inline-block">{{ fatherDisplay }}</span>
+              <span v-if="fatherDisplay && motherDisplay"> &amp; </span>
+              <span v-if="motherDisplay" class="inline-block">{{ motherDisplay }}</span>
             </p>
           </template>
 
           <p
-            v-if="bride.address?.trim()"
-            class="mt-2.5 max-w-md text-xs leading-relaxed text-[#5D303A] sm:text-sm"
+            v-if="addressDisplay"
+            class="jawa-text-pretty mt-2.5 max-w-md text-xs leading-relaxed text-[#5D303A] sm:text-sm"
           >
-            {{ bride.address.trim() }}
+            {{ addressDisplay }}
           </p>
 
           <a

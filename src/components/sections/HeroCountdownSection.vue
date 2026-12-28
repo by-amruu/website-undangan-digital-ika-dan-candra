@@ -284,12 +284,12 @@ onUnmounted(() => {
 
         <h2
           v-if="cover.brideNickname?.trim() || cover.groomNickname?.trim()"
-          class="jawa-font-display mt-1.5 text-4xl font-semibold text-[#FCF8F2] sm:text-5xl"
+          class="jawa-font-display jawa-text-balance mt-1.5 text-[clamp(2.125rem,8vw,3.125rem)] leading-[1.1] font-semibold text-[#FCF8F2]"
         >
           <span v-if="cover.brideNickname?.trim()">{{ cover.brideNickname.trim() }}</span>
           <span
             v-if="cover.brideNickname?.trim() && cover.groomNickname?.trim()"
-            class="jawa-font-script mx-1.5 text-3xl text-[#E8A69E] sm:text-4xl"
+            class="jawa-font-script mx-1.5 text-[clamp(1.75rem,6.5vw,2.5rem)] text-[#E8A69E]"
           >&amp;</span>
           <span v-if="cover.groomNickname?.trim()">{{ cover.groomNickname.trim() }}</span>
         </h2>

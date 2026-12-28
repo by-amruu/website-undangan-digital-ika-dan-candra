@@ -36,7 +36,7 @@ defineProps<{
 
       <h2
         v-if="closing.coupleDisplayName?.trim()"
-        class="jawa-font-display mt-2 text-4xl font-semibold text-[#FCF8F2] sm:text-5xl"
+        class="jawa-font-display jawa-text-balance mt-2 text-[clamp(2.125rem,7vw,3.125rem)] leading-[1.1] font-semibold text-[#FCF8F2]"
       >
         {{ closing.coupleDisplayName.trim() }}
       </h2>
@@ -45,7 +45,7 @@ defineProps<{
         <BatikDividerSvg class-name="w-48 h-6" />
       </div>
 
-      <p class="mt-5 text-sm leading-relaxed text-[#F7EFE2] sm:text-base">
+      <p class="jawa-text-pretty mt-5 text-[clamp(0.875rem,2.6vw,1rem)] leading-relaxed text-[#F7EFE2]">
         {{ closing.thankYouCaption }}
       </p>
 

@@ -102,12 +102,12 @@ const particles = [
 
       <h1
         v-if="hasCoupleNames"
-        class="jawa-font-display mt-2 text-5xl font-semibold tracking-wide text-[#FCF8F2] drop-shadow-sm sm:text-6xl"
+        class="jawa-font-display jawa-text-balance mt-2 text-[clamp(2.5rem,9vw,3.75rem)] leading-[1.1] font-semibold tracking-wide text-[#FCF8F2] drop-shadow-sm"
       >
         <span v-if="brideName">{{ brideName }}</span>
         <span
           v-if="brideName && groomName"
-          class="jawa-font-script mx-1.5 text-4xl text-[#E8A69E] sm:text-5xl"
+          class="jawa-font-script mx-1.5 text-[clamp(2rem,7vw,3rem)] text-[#E8A69E]"
         >&amp;</span>
         <span v-if="groomName">{{ groomName }}</span>
       </h1>

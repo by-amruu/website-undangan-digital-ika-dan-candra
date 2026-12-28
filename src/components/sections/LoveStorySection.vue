@@ -52,11 +52,11 @@ defineProps<{
                   </span>
                 </div>
 
-                <h3 class="jawa-font-display text-2xl font-semibold text-[#420C1B] sm:text-3xl">
+                <h3 class="jawa-font-display jawa-text-balance text-[clamp(1.375rem,4.5vw,1.875rem)] leading-tight font-semibold text-[#420C1B]">
                   {{ story.title }}
                 </h3>
 
-                <p class="text-sm leading-relaxed text-[#2B1016] sm:text-base">
+                <p class="jawa-text-pretty text-[clamp(0.875rem,2.6vw,1rem)] leading-relaxed text-[#2B1016]">
                   {{ story.story }}
                 </p>
               </div>
