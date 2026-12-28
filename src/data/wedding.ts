@@ -97,6 +97,7 @@ export interface BankAccountItem {
   bankName: string
   accountNumber: string
   accountHolder: string
+  ownerLabel?: 'Mempelai Wanita' | 'Mempelai Pria'
 }
 
 export interface WeddingGiftData {
@@ -265,7 +266,7 @@ export const weddingData: WeddingData = {
       title: 'Pertemuan Pertama yang Tak Terduga',
       story:
         'Pertemuan sederhana di sebuah kegiatan komunitas membawa kami pada percakapan panjang yang hangat. Dari sanalah kami mulai saling mengenal dan menemukan banyak kesamaan.',
-      photo: '/images/wedding/foto-love-story.jpg',
+      photo: '/images/wedding/pertemuan-pertama.jpg',
       photoAlt: 'Momen awal bertemu Ika dan Candra',
     },
     {
@@ -394,17 +395,49 @@ export const weddingData: WeddingData = {
     caption:
       'Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui rekening atau alamat berikut:',
     bankAccounts: [
+      // Mempelai Wanita
       {
-        id: 'bank-bride',
-        bankName: 'Bank BCA',
-        accountNumber: '1234567890',
-        accountHolder: 'Ika Berliana Fauziah',
+        id: 'bank-bride-bpd',
+        bankName: 'BPD',
+        accountNumber: '3160083858',
+        accountHolder: 'Ika Berliana F',
+        ownerLabel: 'Mempelai Wanita',
       },
       {
-        id: 'bank-groom',
+        id: 'bank-bride-bsi',
+        bankName: 'BSI',
+        accountNumber: '7354330134',
+        accountHolder: 'Ika Berliana',
+        ownerLabel: 'Mempelai Wanita',
+      },
+      {
+        id: 'bank-bride-seabank',
+        bankName: 'Seabank',
+        accountNumber: '901588457749',
+        accountHolder: 'Ika Berliana F',
+        ownerLabel: 'Mempelai Wanita',
+      },
+      {
+        id: 'bank-bride-jago',
+        bankName: 'Jago',
+        accountNumber: '102432325506',
+        accountHolder: 'Ika Berliana F',
+        ownerLabel: 'Mempelai Wanita',
+      },
+      {
+        id: 'bank-bride-krom',
+        bankName: 'Krom',
+        accountNumber: '770083036864',
+        accountHolder: 'Ika Berliana F',
+        ownerLabel: 'Mempelai Wanita',
+      },
+      // Mempelai Pria
+      {
+        id: 'bank-groom-mandiri',
         bankName: 'Bank Mandiri',
-        accountNumber: '0987654321098',
-        accountHolder: 'Riskha Candra Herjunawa',
+        accountNumber: '1380019019467',
+        accountHolder: 'RISKHA CANDRA HERJUN',
+        ownerLabel: 'Mempelai Pria',
       },
     ],
     shippingAddress: {

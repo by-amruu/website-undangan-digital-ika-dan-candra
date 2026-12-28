@@ -115,9 +115,15 @@ onUnmounted(() => {
               class="rounded-xl border border-[#B98F54]/40 bg-[#FCF8F2] p-4 transition hover:border-[#B98F54] hover:shadow-sm"
             >
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-[#8E1B2B]">
+                <div class="flex flex-wrap items-center gap-2 text-[#8E1B2B]">
                   <CreditCard class="h-4 w-4 shrink-0" />
                   <span class="text-sm font-semibold">{{ bank.bankName }}</span>
+                  <span
+                    v-if="bank.ownerLabel"
+                    class="rounded-full border border-[#B98F54]/40 bg-[#FBE9E6]/70 px-2 py-0.5 text-[10px] font-medium text-[#5D303A]"
+                  >
+                    {{ bank.ownerLabel }}
+                  </span>
                 </div>
                 <button
                   type="button"
