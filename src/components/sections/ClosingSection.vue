@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MessageCircle } from 'lucide-vue-next'
+import { MessageCircle, Music2 } from 'lucide-vue-next'
 import type { ClosingData } from '@/data/wedding'
 import BatikDividerSvg from '@/assets/ornaments/BatikDividerSvg.vue'
 import GununganSvg from '@/assets/ornaments/GununganSvg.vue'
@@ -63,9 +63,16 @@ defineProps<{
         </a>
       </div>
 
-      <p class="mt-10 text-xs tracking-wider text-[#F3CFC9]/90">
-        {{ closing.creditText }}
-      </p>
+      <div class="mt-10 flex flex-col items-center gap-1.5 text-xs tracking-wider text-[#F3CFC9]/90">
+        <p
+          v-if="closing.musicCreditText"
+          class="inline-flex items-center gap-1.5 text-[11px] tracking-wide text-[#EBD1A4]/90"
+        >
+          <Music2 class="h-3.5 w-3.5 shrink-0 text-[#D4B078]" aria-hidden="true" />
+          <span>{{ closing.musicCreditText }}</span>
+        </p>
+        <p>{{ closing.creditText }}</p>
+      </div>
     </div>
   </footer>
 </template>

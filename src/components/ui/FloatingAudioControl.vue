@@ -1,17 +1,23 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Disc3, Pause, Play, Volume2, VolumeX } from 'lucide-vue-next'
 
-defineProps<{
+const props = defineProps<{
   isPlaying: boolean
   isMuted: boolean
   hasError: boolean
   musicTitle: string
+  musicCredit?: string
 }>()
 
 defineEmits<{
   togglePlay: []
   toggleMute: []
 }>()
+
+const musicCreditLabel = computed(
+  () => props.musicCredit?.trim() || `Music: ${props.musicTitle}`,
+)
 </script>
 
 <template>
@@ -30,8 +36,8 @@ defineEmits<{
     <button
       type="button"
       class="flex items-center gap-2 rounded-full border border-[#D4B078]/75 bg-[#420C1B]/95 px-3.5 py-2.5 text-xs font-medium text-[#FCF8F2] shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-[#8E1B2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4B078] cursor-pointer"
-      :aria-label="isPlaying ? 'Jeda musik latar' : 'Putar musik latar'"
-      :title="hasError ? 'File audio belum tersedia' : musicTitle"
+      :aria-label="`${isPlaying ? 'Jeda musik latar' : 'Putar musik latar'} — ${musicCreditLabel}`"
+      :title="hasError ? 'File audio belum tersedia' : musicCreditLabel"
       @click="$emit('togglePlay')"
     >
       <Disc3

@@ -121,6 +121,7 @@ export interface ClosingData {
   contactPhone: string
   contactWhatsappUrl: string
   creditText: string
+  musicCreditText: string
   backgroundMusicUrl: string
   backgroundMusicTitle: string
 }
@@ -426,6 +427,7 @@ export const weddingData: WeddingData = {
     contactPhone: '+62 812-0000-0000',
     contactWhatsappUrl: 'https://wa.me/6281200000000',
     creditText: 'Designed with love by : @by.amruu',
+    musicCreditText: 'Music: Dinda by Riskha Candra Herjunawa',
     backgroundMusicUrl: '/audio/cover-song-dinda-by-herjunawa.mp3',
     backgroundMusicTitle: 'Dinda by Riskha Candra Herjunawa',
   },

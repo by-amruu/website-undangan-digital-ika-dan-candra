@@ -196,6 +196,7 @@ onUnmounted(() => {
       :is-muted="audio.isMuted.value"
       :has-error="audio.hasError.value"
       :music-title="weddingData.closing.backgroundMusicTitle"
+      :music-credit="weddingData.closing.musicCreditText"
       @toggle-play="audio.togglePlay"
       @toggle-mute="audio.toggleMute"
     />
