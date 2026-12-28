@@ -145,7 +145,7 @@ export const weddingData: WeddingData = {
   cover: {
     brideNickname: 'Ika',
     groomNickname: 'Candra',
-    eventDateDisplay: 'Tanggal Menyusul (Tentatif)',
+    eventDateDisplay: 'Sabtu, 27 Maret 2027',
     defaultGuestFallback: 'Bapak/Ibu/Saudara/i',
     subtitle: 'The Wedding of',
     openButtonLabel: 'Buka Undangan',
@@ -154,7 +154,7 @@ export const weddingData: WeddingData = {
 
   // 2) Hero & Countdown
   hero: {
-    targetIsoDatetime: '2027-12-12T08:00:00+07:00',
+    targetIsoDatetime: '2027-03-27T08:00:00+07:00',
     eventDurationHours: 6,
     heroImage: '/images/wedding/cover-buletan-save-our-special-day.jpg',
     tagline: 'Save Our Special Day',
@@ -216,7 +216,7 @@ export const weddingData: WeddingData = {
     {
       id: 'akad',
       title: 'Akad Nikah',
-      dayAndDate: 'Tanggal Menyusul (Tentatif)',
+      dayAndDate: 'Sabtu, 27 Maret 2027',
       timeDisplay: '08.00 – 09.00 WIB',
       venueName: 'Gedung Candisari',
       address: 'Kecamatan Karanganyar, Kabupaten Kebumen',
@@ -229,14 +229,14 @@ export const weddingData: WeddingData = {
         description:
           'Akad Nikah Ika Berliana Fauziah, S. Pd & Riskha Candra Herjunawa, S. Sn. Mohon doa restu Bapak/Ibu/Saudara/i.',
         location: 'Gedung Candisari, Kecamatan Karanganyar, Kabupaten Kebumen',
-        startIso: '2027-12-12T08:00:00+07:00',
-        endIso: '2027-12-12T09:00:00+07:00',
+        startIso: '2027-03-27T08:00:00+07:00',
+        endIso: '2027-03-27T09:00:00+07:00',
       },
     },
     {
       id: 'resepsi',
       title: 'Resepsi',
-      dayAndDate: 'Tanggal Menyusul (Tentatif)',
+      dayAndDate: 'Sabtu, 27 Maret 2027',
       timeDisplay: '10.00 – 14.00 WIB',
       venueName: 'Gedung Candisari',
       address: 'Kecamatan Karanganyar, Kabupaten Kebumen',
@@ -249,8 +249,8 @@ export const weddingData: WeddingData = {
         description:
           'Resepsi Pernikahan Ika Berliana Fauziah, S. Pd & Riskha Candra Herjunawa, S. Sn. Kehadiran Anda merupakan kebahagiaan bagi kami.',
         location: 'Gedung Candisari, Kecamatan Karanganyar, Kabupaten Kebumen',
-        startIso: '2027-12-12T10:00:00+07:00',
-        endIso: '2027-12-12T14:00:00+07:00',
+        startIso: '2027-03-27T10:00:00+07:00',
+        endIso: '2027-03-27T14:00:00+07:00',
       },
     },
   ],
@@ -280,7 +280,7 @@ export const weddingData: WeddingData = {
     {
       id: 'menikah',
       phase: 'Menikah',
-      dateLabel: 'Desember 2027',
+      dateLabel: 'Maret 2027',
       title: 'Memulai Babak Baru Bersama',
       story:
         'InsyaAllah kami akan menyatukan langkah dalam ikatan suci pernikahan. Doa restu dari Bapak/Ibu/Saudara/i adalah hadiah terindah bagi perjalanan kami.',
@@ -407,7 +407,7 @@ export const weddingData: WeddingData = {
       },
     ],
     shippingAddress: {
-      recipientName: 'Ika Berliana Fauziah',
+      recipientName: 'Ika Berliana Fauziah, S. Pd',
       phone: '0812-0000-0000',
       address: 'Dk. Klapagada RT 002 RW 001, Sruweng, Kecamatan Sruweng, Kabupaten Kebumen',
       note: 'Mohon konfirmasi melalui WhatsApp apabila mengirimkan kado fisik.',
