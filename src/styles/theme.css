@@ -357,10 +357,44 @@ html {
 /* Cinematic 3-Plane Depth of Field (Statis, tidak dianimasikan per frame) */
 .jawa-dof-bg {
   filter: blur(2.5px);
+  --jawa-dof-opacity-mult: 1;
 }
 
 .jawa-dof-fg {
   filter: blur(1.8px);
+  --jawa-dof-opacity-mult: 1;
+}
+
+/* Optimasi Mobile: matikan blur() pada layer SVG bergerak agar ringan di GPU HP,
+   ganti nuansa Depth of Field dengan perbedaan opacity & skala */
+@media (max-width: 768px) {
+  .jawa-dof-bg,
+  .jawa-dof-fg {
+    filter: none;
+  }
+
+  .jawa-dof-bg {
+    --jawa-dof-opacity-mult: 0.72;
+  }
+
+  .jawa-dof-fg {
+    --jawa-dof-opacity-mult: 0.94;
+  }
+}
+
+/* Isolasi paint & layout untuk container Hero agar tidak memicu repaint ke section bawah */
+.jawa-hero-contain {
+  contain: layout paint;
+}
+
+/* Pause animasi idle ketika Hero berada di luar viewport */
+.jawa-hero-paused .jawa-animate-kelir,
+.jawa-hero-paused .jawa-flare-sweep,
+.jawa-hero-paused .jawa-animate-butterfly,
+.jawa-hero-paused .jawa-animate-wayang-left,
+.jawa-hero-paused .jawa-animate-wayang-right,
+.jawa-hero-paused .jawa-animate-floral {
+  animation-play-state: paused !important;
 }
 
 /* Efek Pencahayaan Dinamis (Lens Flare Champagne-Gold) */

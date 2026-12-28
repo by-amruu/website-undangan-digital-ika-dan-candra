@@ -260,7 +260,7 @@ export const weddingData: WeddingData = {
     {
       id: 'awal-bertemu',
       phase: 'Awal Bertemu',
-      dateLabel: 'Maret 2023',
+      dateLabel: '6 Oktober 2018',
       title: 'Pertemuan Pertama yang Tak Terduga',
       story:
         'Pertemuan sederhana di sebuah kegiatan komunitas membawa kami pada percakapan panjang yang hangat. Dari sanalah kami mulai saling mengenal dan menemukan banyak kesamaan.',
@@ -270,7 +270,7 @@ export const weddingData: WeddingData = {
     {
       id: 'lamaran',
       phase: 'Lamaran',
-      dateLabel: 'Juni 2027',
+      dateLabel: '13 Desember 2026',
       title: 'Mengikat Janji di Hadapan Keluarga',
       story:
         'Dengan niat tulus dan restu kedua orang tua, kami melangkah lebih dekat melalui prosesi lamaran sederhana yang penuh kehangatan dan doa.',
@@ -280,7 +280,7 @@ export const weddingData: WeddingData = {
     {
       id: 'menikah',
       phase: 'Menikah',
-      dateLabel: 'Maret 2027',
+      dateLabel: '27 Maret 2027',
       title: 'Memulai Babak Baru Bersama',
       story:
         'InsyaAllah kami akan menyatukan langkah dalam ikatan suci pernikahan. Doa restu dari Bapak/Ibu/Saudara/i adalah hadiah terindah bagi perjalanan kami.',
